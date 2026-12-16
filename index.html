@@ -4,17 +4,81 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="通級指導教室・巡回指導・学級担任向け。1人の児童に2つの課題を設定し、個別目標・手立て・教材候補・評価参考例を一画面で検討する支援ツール。">
-  <title>モデル分類型支援</title>
+  <title>こども支援ツール｜メニュー</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="menu.css">
 </head>
 <body>
+<div id="tool-menu">
+  <header class="menu-brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1c405e"/><path fill="#fff" d="M8 12q6-2 11 2v16q-5-4-11-2z"/><path fill="#8ce1cc" d="M32 12q-6-2-11 2v16q5-4 11-2z"/><circle cx="20" cy="9" r="3" fill="#ffc25e"/></svg>
+    こども支援ツール
+  </header>
+  <main class="menu-main">
+    <h1 tabindex="-1">どちらのツールを使いますか？</h1>
+    <nav aria-label="支援ツール" class="menu-choices">
+      <a class="tool-link" href="#plan">
+        <div class="menu-art">
+          <svg viewBox="0 0 340 170" aria-hidden="true" fill="none" stroke="#264878" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+            <ellipse cx="169" cy="146" rx="110" ry="10" fill="#c4d9f6" stroke="none"/>
+            <g transform="rotate(-10 145 90)">
+              <rect x="94" y="24" width="105" height="120" rx="9" fill="#638eda"/>
+              <rect x="102" y="32" width="89" height="103" rx="4" fill="#fff"/>
+              <path d="M127 40v-9q0-5 5-5h6a9 9 0 0 1 18 0h6q5 0 5 5v9z" fill="#a8c7ff"/>
+              <path d="M114 55h63M114 63h38M137 84h39M137 106h34" stroke="#82a6dd" stroke-width="4"/>
+              <path d="m113 82 5 5 9-11m-14 28 5 5 9-11" stroke="#1b8678" stroke-width="4"/>
+            </g>
+            <g transform="rotate(11 224 70)">
+              <path d="M206 39h45q9 0 9 9v24q0 9-9 9h-25l-14 12V81h-6q-9 0-9-9V48q0-9 9-9Z" fill="#fff"/>
+              <path d="M211 54h34m-34 11h20" stroke="#5687d7" stroke-width="4"/>
+            </g>
+            <g transform="rotate(37 221 115)">
+              <rect x="213" y="79" width="16" height="60" fill="#ffbf52"/>
+              <path d="M213 79v-6q0-5 5-5h6q5 0 5 5v6z" fill="#f79077"/>
+              <path d="M213 139h16l-8 17z" fill="#fff3cc"/><path d="M221 90v40" stroke="#fff3cc"/>
+            </g>
+          </svg>
+        </div>
+        <div class="menu-copy"><h2>モデル分類型支援</h2>
+          <p>児童の困り感から支援仮説を立て、指導計画と教材を選びます。実践後の変化も記録できます。</p>
+          <span class="menu-open">指導計画を立てる</span>
+        </div>
+      </a>
+      <a class="tool-link community" href="#resources">
+        <div class="menu-art">
+          <svg viewBox="0 0 340 170" aria-hidden="true" fill="none" stroke="#225b5e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+            <ellipse cx="171" cy="145" rx="116" ry="11" fill="#b7e0d6" stroke="none"/>
+            <path d="m55 131 30-64 65 13 54-16 52 11 29 65-76-11-68 19z" fill="#f9fff9"/>
+            <path d="m66 114 79 14 64-19 61 11m-144 20 8-43m105 38-9-43" stroke="#addacb" stroke-width="9"/>
+            <path d="m150 80-9 68m63-84 5 65" stroke="#78bcb0" stroke-dasharray="4 5"/>
+            <rect x="89" y="67" width="52" height="39" rx="2" fill="#fff"/>
+            <path d="m82 68 33-24 33 24z" fill="#66b5a6"/><path d="M108 106V88h14v18" fill="#efb65d"/>
+            <path d="M99 78v7m33-7v7" stroke-width="5" stroke="#73b2bb"/>
+            <path d="M224 96V57h31v39z" fill="#fff"/><path d="M233 68h13m-13 10h13m-13 10h13" stroke="#83b8c0" stroke-width="4"/>
+            <path d="M184 106c-7-12-36-39-36-57a36 36 0 0 1 72 0c0 18-27 45-36 57z" fill="#289784"/>
+            <circle cx="184" cy="49" r="15" fill="#fff"/>
+            <path d="M256 112V99" stroke-width="4"/><path d="M256 99c-25 0-8-36 0-36 10 0 25 36 0 36z" fill="#ffce70"/>
+            <path d="M85 119v-13"/><circle cx="85" cy="95" r="12" fill="#8bceb6"/>
+          </svg>
+        </div>
+        <div class="menu-copy"><h2>こども社会資源ナビ <small>杉並区版</small></h2>
+          <p>学校内外の支援や習い事を整理し、希望に合う地域の支援先を探します。候補を選んで印刷できます。</p>
+          <span class="menu-open">地域の支援先を探す</span>
+        </div>
+      </a>
+    </nav>
+    <p class="menu-note">メニューに戻っても入力内容は残ります。ページを再読み込みすると、保存していない入力は消えます。</p>
+  </main>
+</div>
+<div id="plan-tool" hidden>
+
   <header class="title-bar">
     <div class="wrap title-inner">
       <div>
         <h1>モデル分類型支援</h1>
         <p>2つの課題から、次の個別指導を組み立てる</p>
       </div>
-      <span class="prototype-badge">PROTOTYPE</span>
+      <a class="nav-home" href="#menu"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>メニュー</a>
     </div>
   </header>
 
@@ -199,6 +263,27 @@
     診断・判定ツールではありません。分類・指導案・教材順位はいずれも、実践を通して更新する仮説です。
   </footer>
 
-  <script src="app.js"></script>
-</body>
-</html>
+  </div>
+<div id="resource-tool" hidden></div>
+<template id="resource-template"><style>
+:host{--ink:#203139;--muted:#65747c;--line:#dbe3e5;--bg:#f1f5f5;--teal:#176b67;--pale:#e6f4f0;--amber:#8a590e}*{box-sizing:border-box}:host{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'Yu Gothic UI','Meiryo',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:8px 13px;background:white;color:var(--ink)}button:hover{background:#e6f4f0}button.primary{background:var(--teal);color:white;border-color:var(--teal)}a{color:#176b67}header{background:#143e43;color:white;padding:22px max(22px,calc((100% - 1430px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{font-size:26px;margin:0;line-height:1.3;letter-spacing:.04em}header small{color:#c5dfdd}header button{color:#183c40}main{max-width:1470px;margin:auto;padding:20px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}aside,.panel,.entry{background:white;border:1px solid var(--line);border-radius:12px}aside{padding:17px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}h2{font-size:18px;margin:0 0 10px}h3{font-size:18px;margin:0;line-height:1.5}label{display:block;font-size:13px;font-weight:bold;margin:12px 0 3px}input:not([type=checkbox]),select,textarea{width:100%;border:1px solid #b9c9cd;border-radius:6px;padding:8px;background:#fff;color:var(--ink)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.small{font-size:12px;color:var(--muted);line-height:1.55}.check{font-weight:normal;display:flex;align-items:center;gap:7px;margin:9px 0}.check input{width:16px;height:16px;flex-shrink:0}.panel{padding:15px 18px;margin-bottom:13px}.toolbar,.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.toolbar{justify-content:space-between}.tag{display:inline-block;font-size:12px;border:1px solid #d4e2e1;background:#f2f8f7;border-radius:4px;padding:2px 7px;margin-right:5px}.tag.warn{color:var(--amber);background:#fff8e8;border-color:#efdfbc}.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:12px}.entry{padding:16px;display:flex;flex-direction:column;gap:9px}.entry.picked{border:2px solid var(--teal);padding:15px}.entry .top{display:flex;gap:8px;justify-content:space-between;align-items:start}.entry .price{font-size:17px;font-weight:bold;color:var(--teal)}.entry p{margin:0}.entry dl{margin:0;display:grid;grid-template-columns:95px minmax(0,1fr);gap:4px 9px;font-size:13px}.entry dt{color:var(--muted)}.entry dd{margin:0;overflow-wrap:anywhere}.entry details{font-size:13px;border-top:1px solid var(--line);padding-top:7px}.entry summary{cursor:pointer;color:var(--teal);font-weight:bold}.entry .actions{margin-top:auto}.entry .actions button,.entry .actions a{font-size:12px}.walk{display:flex;align-items:center;gap:7px;font-size:12px}.walk input{width:80px;padding:4px}.notice{background:#fff8e9;border:1px solid #eadab8;color:#755016;padding:10px 12px;border-radius:7px;margin-bottom:12px;font-size:13px}.count{font-size:23px;color:var(--teal);font-weight:bold}.hidden{display:none!important}dialog{border:1px solid var(--line);border-radius:12px;width:min(850px,95vw);max-height:90vh;overflow:auto;padding:22px;color:var(--ink)}dialog::backdrop{background:#1239}dialog form .pair{gap:12px}#printArea{display:none}footer{padding:12px 20px 25px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:850px){main{grid-template-columns:1fr;padding:12px}aside{position:static;max-height:none}.entries{grid-template-columns:1fr}header{padding:16px}}@media print{:host{background:white}header,main,footer,dialog{display:none!important}#printArea{display:block;padding:10mm;font:11pt/1.5 'Meiryo',sans-serif;color:black}#printArea article{break-inside:avoid;border-top:1px solid #aaa;padding:8px 0}#printArea h2{margin:0}#printArea p{margin:4px 0}#printArea a{color:black;overflow-wrap:anywhere}}
+.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}.checkgrid .check{font-size:12px;line-height:1.35;margin:2px 0;align-items:flex-start}.checkgrid input{margin:2px 0}#advanced{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}#advanced summary{cursor:pointer;font-size:13px;font-weight:bold;color:var(--teal)}.reason{background:var(--pale);border-radius:6px;padding:8px 10px;font-size:13px}.reason b{color:var(--teal)}.entry.overlap{border-style:dashed}.sectionlabel{grid-column:1/-1;margin:5px 0 0;font-size:15px;color:var(--teal);font-weight:bold}.profileline{font-size:13px;margin:5px 0}.gapnote{font-size:13px;color:var(--amber);margin-top:8px}.entry .price{margin-top:1px}aside{max-height:none;position:static}@media(min-width:851px){main{grid-template-columns:355px minmax(0,1fr)}}
+.schedule-row{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;background:#fafcfc}.schedule-row label{margin-top:6px}.schedule-row .checkgrid{grid-template-columns:1fr 1fr}.schedule-row .check{margin:3px 0}.schedule-row .toolbar button{padding:3px 8px;font-size:12px}.schedule-row input[type=number]{min-width:0}.schedule-row .pair{gap:6px}.profileline{overflow-wrap:anywhere}.schedule-summary{margin:8px 0;padding:8px 10px;background:#f2f8f7;border-radius:6px;font-size:13px}.subjectgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}.subjectgrid .check{margin:3px 0}.schedule-row .checkgrid{display:grid}
+.overview-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.metric{padding:12px;border:1px solid var(--line);border-radius:8px;background:#fafcfc}.metric strong{display:block;font-size:21px;color:var(--teal)}.timebar{display:flex;height:18px;border-radius:5px;overflow:hidden;background:#edf1f2;margin:8px 0}.timebar span{min-width:0}.schoolseg{background:#648aa8}.outsideSeg{background:#31958a}.coverageTable{width:100%;border-collapse:collapse;font-size:13px}.coverageTable th,.coverageTable td{padding:8px 5px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere}.coverageTable th{color:var(--muted);font-size:12px}.coverageTable td select{min-width:94px;padding:5px;font-size:12px}.sectionheading{margin:20px 0 8px;padding:8px 0 3px;border-top:2px solid #a9ceca;font-size:15px;color:var(--teal)}.coverageState{font-weight:bold;color:var(--amber)}.coverageState.ok{color:var(--teal)}.schoolrow{padding:8px;border:1px solid var(--line);border-radius:8px;margin:7px 0;background:#f3f7fb}.schoolrow label{margin-top:5px}.schoolrow .check{font-size:12px;margin:2px 0}.schoolrow details summary,.schedule-row details summary{font-size:12px;color:var(--teal);cursor:pointer;margin-top:7px}.activitylist{display:grid;gap:5px;margin:6px 0 12px}.activityline{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.activityline span:last-child{white-space:nowrap;color:var(--teal)}@media(max-width:520px){.overview-metrics{grid-template-columns:1fr}.coverageTable{font-size:11px}.coverageTable th,.coverageTable td{padding:5px 3px}.coverageTable td select{min-width:75px;font-size:11px}.activityline{flex-wrap:wrap}}
+
+:host{display:block;min-height:100vh;font-size:1rem}
+:host([hidden]){display:none!important}
+label,.checkgrid .check,.entry dl,.entry details,.entry .actions button,.entry .actions a,.schoolrow .check,.schedule-row .check{font-size:.875rem}
+aside,section,.entry,.panel,.pair>div,.checkgrid,.schoolrow{min-width:0}
+#coveragePanel{overflow:auto}
+select{appearance:none;padding-right:30px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2337575b' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center/12px 8px}
+.coverageTable td select{padding-right:25px}
+header .nav-home{display:inline-flex;align-items:center;gap:7px;color:white;text-decoration:none;border:1px solid #91b6b6;padding:7px 12px;border-radius:7px;font-size:.9rem}
+header .nav-home:hover{background:#28555a}
+.nav-home svg{width:17px;height:17px}
+@media(max-width:480px){.pair,.checkgrid,.schedule-row .checkgrid,.subjectgrid{grid-template-columns:1fr}.entry .top{flex-wrap:wrap}}
+</style><header><a class="nav-home" href="#menu"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>メニュー</a><div><h1>こども社会資源ナビ</h1><small>杉並区版　｜　教育・福祉・医療・地域の選択肢　v0.4</small></div><div class="actions"><button id="new">＋ 資源を追加</button><button id="backup">データ保存</button><button id="import">データ読込</button><input type="file" id="file" accept="application/json,.json" hidden></div></header><main><aside><h2>児童の状況</h2><div class="small">児童名・診断名・家庭の個人情報は記録しません。条件はこの画面内だけで使用します。</div><label for="residence">住んでいる地域（町名・最寄駅）</label><input id="residence" placeholder="例：杉並区大宮、永福町"><div class="small">町名まで。個人宅の住所・氏名は入力しないでください。</div><label for="grade">年齢・学年</label><select id="grade"></select><label>求める支援（複数可）</label><div id="needs" class="checkgrid"></div><label>希望する学習教科（複数可・任意）</label><div id="wantedSubjects" class="subjectgrid"></div><h3 class="sectionheading">学校内の支援</h3><div class="small">特別支援教室の個別・小集団を別々に入力。例：週1回45分ずつ。未入力は不明、利用していない場合は「利用なし」を選択。</div><div id="schoolSchedule"></div><h3 class="sectionheading">学校外の支援・習い事</h3><label>現在利用している支援・習い事（簡易入力）</label><div id="existing" class="checkgrid"></div><label>現在の支援・習い事の詳細（複数登録可）</label><div class="small">塾・公文・家庭教師は目的と教科を区別します。その他の活動も回数・時間を入力できます。詳細を登録した活動は上のチェックを重ねなくても反映されます。実際に取り組んでいる支援内容も選択できます。</div><div id="schedule"></div><button type="button" id="addSchedule" style="width:100%;margin-top:6px">＋ 支援・習い事を追加</button><div id="scheduleTotal" class="small" style="margin-top:6px"></div><label for="currentText">その他のサービス名・補足（任意）</label><textarea id="currentText" rows="3" placeholder="例：公文式（算数）、水泳、週2回の放課後等デイ"></textarea><div class="small">チェックと入力内容から、同種サービスを区別します。文章の意味をAIが判定する機能ではありません。塾の教科・回数・時間は上の詳細欄で入力してください。</div><label class="check"><input type="checkbox" id="showOverlap">同種の代替候補も表示する</label><button class="primary" id="propose" style="width:100%;margin-top:12px">この児童に合う支援を提案</button><details id="advanced"><summary>費用・送迎などの追加条件</summary><label for="q">キーワード（任意）</label><input id="q" placeholder="例：訪問"><label for="cat">サービス分野（任意）</label><select id="cat"></select><label for="area">所在地を限定（任意）</label><select id="area"></select><label for="income">所得の条件</label><select id="income"><option value="">すべて／不明</option><option value="none">所得制限なしのみ</option><option value="low">所得条件付きの支援のみ</option></select><label for="cost">費用</label><select id="cost"><option value="">すべて</option><option value="free">無料・無償の可能性</option><option value="4600">月4,600円以下の可能性</option><option value="10000">月1万円以下の可能性</option></select><div class="small">所得別・変動料金は最小額で候補抽出。適用条件は個別確認。</div><label for="mode">提供形態</label><select id="mode"><option value="">すべて</option><option>通所</option><option>訪問</option><option>オンライン</option><option>制度</option></select><label for="travel">通所・送迎条件</label><select id="travel"><option value="">すべて</option><option value="solo">単独通所が可能</option><option value="noParent">保護者送迎なしで利用可能</option><option value="ride">施設送迎あり</option><option value="home">訪問・オンライン</option></select><label class="check"><input type="checkbox" id="unknown" checked>要確認の候補も表示する</label><label for="origin">経路の起点（任意）</label><input id="origin" placeholder="例：永福町駅、学校名"><div class="small">起点は保存しません。「経路」を押すと地図サービスに送信されます。個人宅住所は入力しないでください。</div><label for="maxwalk">徒歩時間（入力済みのみ）</label><select id="maxwalk"><option value="">指定しない</option><option value="10">10分以内</option><option value="15">15分以内</option><option value="20">20分以内</option><option value="30">30分以内</option></select><div class="small">地図で調べた時間を各候補に入力してください。訪問・制度は距離対象外。</div></details><div class="actions" style="margin-top:15px"><button id="reset" style="width:100%">条件をリセット</button></div></aside><section><div class="notice">初期収録16件は前版から引き継いだ試作データです。提案は登録資源のルール照合であり、AIによる自動調査・適格性判定ではありません。利用資格・空き・単独通所・送迎範囲は紹介前に必ず事業者へ確認してください。費用の検索は適用可能性であり、受給資格の判定ではありません。</div><div id="profileSummary" class="panel"></div><div class="panel" id="coveragePanel"></div><div class="panel toolbar"><div><span id="count" class="count"></span> 件 <span id="total" class="small"></span></div><div class="actions"><select id="sort" aria-label="並べ替え" style="width:auto"><option value="default">提案の優先順</option><option value="cost">費用の低い順</option><option value="walk">徒歩時間の短い順</option></select><button id="onlyPicked">選択のみ</button><button id="print" class="primary">紹介候補を印刷</button></div></div><div id="status" class="small" style="margin:0 3px 8px"></div><div id="results" class="entries"></div></section></main><footer>資源データのみこの端末のブラウザ内に保存されます（環境によって保存不可）。児童の入力条件・支援状況は保存・送信しません。変更後は「データ保存」でバックアップしてください。自動更新・Notion同期なし。</footer><dialog id="editor"><form id="editForm"><div class="toolbar"><h2>資源情報を編集</h2><button type="button" id="close">閉じる</button></div><div id="fields"></div><div class="actions" style="margin-top:18px"><button class="primary" type="submit">保存する</button><button type="button" id="delete">削除</button></div></form></dialog><div id="printArea"></div></template>
+<script src="app.js"></script>
+<script src="navi.js"></script>
+<script src="menu.js"></script>
+</body></html>
