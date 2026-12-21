@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="通級指導教室・巡回指導・学級担任向けの共通メニュー。個別の指導計画を立てるモデル分類型支援と、杉並区の教育・福祉・医療・地域の支援先を探すこども社会資源ナビが使えます。">
+  <meta name="description" content="通級指導教室・巡回指導・学級担任向けの共通メニュー。モデル分類型支援、こども社会資源ナビ、教育課程届作成ツールが使えます。">
   <title>こども支援ツール｜メニュー</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="menu.css?v=3">
 </head>
 <body>
 <div id="tool-menu">
@@ -15,7 +15,7 @@
     こども支援ツール
   </header>
   <main class="menu-main">
-    <h1 tabindex="-1">どちらのツールを使いますか？</h1>
+    <h1 tabindex="-1">どのツールを使いますか？</h1>
     <nav aria-label="支援ツール" class="menu-choices">
       <a class="tool-link" href="#plan">
         <div class="menu-art">
@@ -40,7 +40,7 @@
           </svg>
         </div>
         <div class="menu-copy"><h2>モデル分類型支援</h2>
-          <p>児童の困り感から支援仮説を立て、指導計画と教材を選びます。実践後の変化も記録できます。</p>
+          <p>困り感から支援の仮説を立て、指導計画と教材を選びます。</p>
           <span class="menu-open">指導計画を立てる</span>
         </div>
       </a>
@@ -62,14 +62,43 @@
           </svg>
         </div>
         <div class="menu-copy"><h2>こども社会資源ナビ <small>杉並区版</small></h2>
-          <p>学校内外の支援や習い事を整理し、希望に合う地域の支援先を探します。候補を選んで印刷できます。</p>
+          <p>学校内外の支援を整理し、地域の相談先や居場所を探します。</p>
           <span class="menu-open">地域の支援先を探す</span>
         </div>
       </a>
+      <a class="tool-link curriculum" href="#curriculum">
+        <div class="menu-art">
+          <svg viewBox="0 0 340 170" aria-hidden="true" fill="none" stroke="#53456f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="170" cy="148" rx="111" ry="10" fill="#d6cbf2" stroke="none"/>
+            <g transform="rotate(-9 150 85)">
+              <rect x="94" y="27" width="112" height="112" rx="8" fill="#9a88d4"/>
+              <path d="M94 54h112" />
+            </g>
+            <path d="M124 15h79l27 27v95q0 7-7 7h-99q-7 0-7-7V22q0-7 7-7Z" fill="#fff"/>
+            <path d="M203 15v27h27" fill="#c5b6ee"/>
+            <path d="M137 36h44" stroke="#8062b6" stroke-width="6"/>
+            <rect x="135" y="54" width="77" height="67" rx="3" stroke="#9882c6" fill="#f6f2ff"/>
+            <path d="M136 70h75M136 87h75M136 104h75M157 55v65" stroke="#b6a3db"/>
+            <path d="M140 79l4 4 8-9m-12 23 4 4 8-9" stroke="#268772" stroke-width="3.5"/>
+            <g transform="rotate(17 232 101)">
+              <rect x="202" y="114" width="61" height="17" rx="4" fill="#ffd88a"/>
+              <path d="M208 114v-8c0-8 16-9 13-18s-7-13-4-23c4-13 28-13 32 0 3 10-1 14-4 23s13 10 13 18v8Z" fill="#ffae67"/>
+              <path d="M214 106h37M227 66q-4 4-4 10" stroke="#fff0cd" stroke-width="4"/>
+              <path d="M206 131h53v6h-53Z" fill="#845eb7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="menu-copy"><h2>教育課程届作成ツール</h2>
+          <p>二つの主訴から指導目標と個別・小集団の指導案を作ります。</p>
+          <span class="menu-open">教育課程届を作る</span>
+        </div>
+      </a>
+      <div class="menu-empty" aria-hidden="true"></div>
     </nav>
     <p class="menu-note">メニューに戻っても入力内容は残ります。ページを再読み込みすると、保存していない入力は消えます。</p>
   </main>
 </div>
+<div id="curriculum-tool" hidden></div>
 <div id="plan-tool" hidden>
 
   <header class="title-bar">
@@ -285,5 +314,5 @@ header .nav-home:hover{background:#28555a}
 </style><header><a class="nav-home" href="#menu"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>メニュー</a><div><h1>こども社会資源ナビ</h1><small>杉並区版　｜　教育・福祉・医療・地域の選択肢　v0.4</small></div><div class="actions"><button id="new">＋ 資源を追加</button><button id="backup">データ保存</button><button id="import">データ読込</button><input type="file" id="file" accept="application/json,.json" hidden></div></header><main><aside><h2>児童の状況</h2><div class="small">児童名・診断名・家庭の個人情報は記録しません。条件はこの画面内だけで使用します。</div><label for="residence">住んでいる地域（町名・最寄駅）</label><input id="residence" placeholder="例：杉並区大宮、永福町"><div class="small">町名まで。個人宅の住所・氏名は入力しないでください。</div><label for="grade">年齢・学年</label><select id="grade"></select><label>求める支援（複数可）</label><div id="needs" class="checkgrid"></div><label>希望する学習教科（複数可・任意）</label><div id="wantedSubjects" class="subjectgrid"></div><h3 class="sectionheading">学校内の支援</h3><div class="small">特別支援教室の個別・小集団を別々に入力。例：週1回45分ずつ。未入力は不明、利用していない場合は「利用なし」を選択。</div><div id="schoolSchedule"></div><h3 class="sectionheading">学校外の支援・習い事</h3><label>現在利用している支援・習い事（簡易入力）</label><div id="existing" class="checkgrid"></div><label>現在の支援・習い事の詳細（複数登録可）</label><div class="small">塾・公文・家庭教師は目的と教科を区別します。その他の活動も回数・時間を入力できます。詳細を登録した活動は上のチェックを重ねなくても反映されます。実際に取り組んでいる支援内容も選択できます。</div><div id="schedule"></div><button type="button" id="addSchedule" style="width:100%;margin-top:6px">＋ 支援・習い事を追加</button><div id="scheduleTotal" class="small" style="margin-top:6px"></div><label for="currentText">その他のサービス名・補足（任意）</label><textarea id="currentText" rows="3" placeholder="例：公文式（算数）、水泳、週2回の放課後等デイ"></textarea><div class="small">チェックと入力内容から、同種サービスを区別します。文章の意味をAIが判定する機能ではありません。塾の教科・回数・時間は上の詳細欄で入力してください。</div><label class="check"><input type="checkbox" id="showOverlap">同種の代替候補も表示する</label><button class="primary" id="propose" style="width:100%;margin-top:12px">この児童に合う支援を提案</button><details id="advanced"><summary>費用・送迎などの追加条件</summary><label for="q">キーワード（任意）</label><input id="q" placeholder="例：訪問"><label for="cat">サービス分野（任意）</label><select id="cat"></select><label for="area">所在地を限定（任意）</label><select id="area"></select><label for="income">所得の条件</label><select id="income"><option value="">すべて／不明</option><option value="none">所得制限なしのみ</option><option value="low">所得条件付きの支援のみ</option></select><label for="cost">費用</label><select id="cost"><option value="">すべて</option><option value="free">無料・無償の可能性</option><option value="4600">月4,600円以下の可能性</option><option value="10000">月1万円以下の可能性</option></select><div class="small">所得別・変動料金は最小額で候補抽出。適用条件は個別確認。</div><label for="mode">提供形態</label><select id="mode"><option value="">すべて</option><option>通所</option><option>訪問</option><option>オンライン</option><option>制度</option></select><label for="travel">通所・送迎条件</label><select id="travel"><option value="">すべて</option><option value="solo">単独通所が可能</option><option value="noParent">保護者送迎なしで利用可能</option><option value="ride">施設送迎あり</option><option value="home">訪問・オンライン</option></select><label class="check"><input type="checkbox" id="unknown" checked>要確認の候補も表示する</label><label for="origin">経路の起点（任意）</label><input id="origin" placeholder="例：永福町駅、学校名"><div class="small">起点は保存しません。「経路」を押すと地図サービスに送信されます。個人宅住所は入力しないでください。</div><label for="maxwalk">徒歩時間（入力済みのみ）</label><select id="maxwalk"><option value="">指定しない</option><option value="10">10分以内</option><option value="15">15分以内</option><option value="20">20分以内</option><option value="30">30分以内</option></select><div class="small">地図で調べた時間を各候補に入力してください。訪問・制度は距離対象外。</div></details><div class="actions" style="margin-top:15px"><button id="reset" style="width:100%">条件をリセット</button></div></aside><section><div class="notice">初期収録16件は前版から引き継いだ試作データです。提案は登録資源のルール照合であり、AIによる自動調査・適格性判定ではありません。利用資格・空き・単独通所・送迎範囲は紹介前に必ず事業者へ確認してください。費用の検索は適用可能性であり、受給資格の判定ではありません。</div><div id="profileSummary" class="panel"></div><div class="panel" id="coveragePanel"></div><div class="panel toolbar"><div><span id="count" class="count"></span> 件 <span id="total" class="small"></span></div><div class="actions"><select id="sort" aria-label="並べ替え" style="width:auto"><option value="default">提案の優先順</option><option value="cost">費用の低い順</option><option value="walk">徒歩時間の短い順</option></select><button id="onlyPicked">選択のみ</button><button id="print" class="primary">紹介候補を印刷</button></div></div><div id="status" class="small" style="margin:0 3px 8px"></div><div id="results" class="entries"></div></section></main><footer>資源データのみこの端末のブラウザ内に保存されます（環境によって保存不可）。児童の入力条件・支援状況は保存・送信しません。変更後は「データ保存」でバックアップしてください。自動更新・Notion同期なし。</footer><dialog id="editor"><form id="editForm"><div class="toolbar"><h2>資源情報を編集</h2><button type="button" id="close">閉じる</button></div><div id="fields"></div><div class="actions" style="margin-top:18px"><button class="primary" type="submit">保存する</button><button type="button" id="delete">削除</button></div></form></dialog><div id="printArea"></div></template>
 <script src="app.js"></script>
 <script src="navi.js"></script>
-<script src="menu.js"></script>
+<script src="menu.js?v=3"></script>
 </body></html>
