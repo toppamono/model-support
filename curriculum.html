@@ -1,0 +1,1799 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>教育課程届 作成ツール｜特別支援教室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#203945;font:15px/1.65 "Yu Gothic UI","Meiryo",sans-serif;--teal:#096c67;--line:#d7e1e1;--sub:#546d78;--wash:#e8f5f1}button,input,textarea,select{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{border:1px solid var(--line);border-radius:8px;background:white;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 14px;line-height:1.45;font-weight:600;font-size:14px;transition:.16s}button:hover{background:#f0faf7;border-color:#83b8b1}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--teal);border-color:var(--teal);color:white}button.primary:hover{background:#095753}button.quiet{border-color:transparent;padding:6px;color:var(--teal);background:transparent}button.quiet:hover{text-decoration:underline}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1280px;margin:auto;padding:0 3%}.bar,.row,.actions,.section,.line{display:flex;align-items:center;gap:10px}.bar,.row,.section,.line{justify-content:space-between}.bar{min-height:76px}.logo{display:grid;place-items:center;background:#126e67;color:white;border-radius:12px;width:41px;height:43px}.logo svg{height:29px;width:29px}h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:.04em;line-height:1.4}.over{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--teal)}.sub,small,.hint{color:var(--sub);font-size:13px}.bar .actions{gap:9px}.intro{padding:20px 0 16px;flex-wrap:wrap}.intro .actions{flex-wrap:wrap;gap:8px}.badge,.tag,.num{display:inline-flex;align-items:center;justify-content:center;color:var(--teal);font-size:12px;font-weight:700;border-radius:6px;background:var(--wash);padding:3px 9px}.badge{color:#885117;background:#fff0d6}.lock{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}.lock svg{width:15px}
+main{display:grid;grid-template-columns:minmax(375px,0.83fr) minmax(0,1.25fr);gap:22px;align-items:start;padding-bottom:24px}.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 7px #20394505;min-width:0}.section{padding:18px 23px;border-bottom:1px solid #e4ebeb;min-height:68px}.section h2{display:flex;align-items:center;gap:9px;font-size:18px;letter-spacing:.035em}.section h2 svg{color:var(--teal);width:21px;height:21px}.inside{padding:20px 23px}.grid{display:grid;grid-template-columns:1fr 1.55fr;gap:12px}.equal{grid-template-columns:1fr 1fr}.label,label{display:block;font-weight:650;font-size:14px}.label{margin:0 0 7px}.field{margin-top:17px}input,textarea,select{display:block;width:100%;font-weight:400;min-width:0;border:1px solid #c9d7db;background:#fcfdfd;border-radius:8px;padding:9px 10px;margin-top:6px;font-size:15px;line-height:1.65}textarea{resize:vertical;overflow-y:auto}textarea::placeholder,input::placeholder{color:#748690;font-size:14px}select{height:44px}input:focus,textarea:focus,select:focus,button:focus-visible,summary:focus-visible{outline:3px solid #9ed8ce80;outline-offset:1px;border-color:var(--teal)}.line small{font-weight:400;font-size:12px}.mini{font-size:12px!important;padding:4px 6px!important;gap:4px}.mini svg{width:15px;height:15px}.choices{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.choices button{padding:6px 10px;font-size:13px;border-radius:7px;font-weight:550;text-align:left}.choices button[aria-pressed=true],.pick[aria-pressed=true]{background:var(--wash);border-color:#68aca4;color:#075e59}.choices svg{height:15px;width:15px}.info{padding:10px 12px;border-radius:8px;background:#f4f7f8;font-size:13px;color:var(--sub);margin:12px 0}.wide{width:100%;padding:12px;font-size:15px}.sep{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}summary{font-size:14px;font-weight:600}details[open] summary{margin-bottom:12px}.meta{display:grid;gap:10px;margin-top:9px}.meta input{font-size:14px}.meta .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.meta .trio{grid-template-columns:repeat(3,minmax(0,1fr))}.doc .inside{padding:14px 24px 21px}.num{font-size:13px;width:24px;height:24px;padding:0;flex:none}.doc .label{font-size:16px;display:flex;gap:9px;align-items:center;margin:0}.doc .part{padding:13px 0;border-bottom:1px solid #e2e9ea}.doc .part:last-child{border:0;padding-bottom:0}.doc textarea{font-size:15px;border:1px solid transparent;padding:7px 10px;line-height:1.8;resize:vertical;background:#f5f8f9;margin:7px 0 0}.doc textarea:hover,.doc textarea:focus{border-color:#96c5bd;background:white}.doc .line{margin:2px 0}.doc .minor{font-size:13px;margin-top:9px;color:#35605f;display:flex;align-items:center;gap:7px}.minor:before{content:"";width:3px;height:14px;background:#659c98;border-radius:4px}.doc .tag{white-space:nowrap}.doc .counter{font-size:11px;color:#637981}.doc .section{flex-wrap:wrap}.outputhead{display:flex;align-items:center;gap:8px}.notes{margin:14px 0 0;border:1px solid #d9e5e7;background:#f9fbfb;border-radius:9px;padding:13px 15px}.notes p{font-size:14px;margin:6px 0}.notes select{font-size:14px}.alert{background:#fff4de;color:#794910;font-size:13px;padding:10px 14px;border-radius:7px;margin:10px 0}footer{font-size:12px;color:var(--sub);padding-bottom:24px}a{color:var(--teal)}.line button{flex:none}
+dialog{padding:0;border:none;border-radius:16px;width:min(740px,94vw);max-height:90vh;background:white;color:inherit;box-shadow:0 24px 100px #162f4550}dialog::backdrop{background:#142c3a70}dialog .section{position:sticky;top:0;background:white;z-index:1}dialog .inside{padding:20px 24px}.list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pick{display:block;text-align:left;padding:13px;line-height:1.6}.pick small{display:block;font-weight:400;margin-top:4px}.bottom{position:sticky;bottom:0;background:white;border-top:1px solid var(--line);padding:14px 23px}.close{font-size:22px;padding:2px 9px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;background:#183845;color:white;padding:11px 20px;border-radius:10px;box-shadow:0 4px 20px #23374725;z-index:10}#toast:empty,[hidden]{display:none!important}.page{font-family:"Yu Mincho",serif;background:white;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;padding:30px 40px;color:#111}.page h2{font-size:19px;text-align:center;margin:18px 0}.page h3{font-size:15px;margin-top:12px}.page p{margin-left:1.5em}.page .right{text-align:right}.page .center{text-align:center}.page section{break-inside:avoid}.page .right,.page .center{margin:0}#paper{display:none}
+@media(max-width:410px){.bar .actions:last-child button{padding:8px 6px;font-size:12px;gap:4px}.bar .actions:last-child button svg{width:14px}.bar .actions:last-child{gap:4px}.grid{grid-template-columns: .8fr 1.5fr}.bar .actions:last-child button{white-space:nowrap}}
+@media(max-height:820px) and (min-width:961px){.bar{min-height:64px}.intro{padding:12px 0}.section{min-height:55px;padding:12px 20px}.doc .inside{padding:8px 19px 14px}.doc .part{padding:7px 0}.doc .minor{margin-top:5px}.doc textarea{padding:4px 9px;line-height:1.7}.inside{padding:14px 19px}.field,.sep{margin-top:12px}.sep{padding-top:10px}}
+
+@media(max-width:960px){.wrap{padding:0 2%}main{gap:12px;grid-template-columns:minmax(340px, .88fr) minmax(0,1.12fr)}.inside,.doc .inside,.section{padding:15px}.lock{display:none}.bar .actions{gap:5px}.bar button{padding:8px}.bar .actions:first-child{gap:8px}}
+@media(max-width:760px){.wrap{padding:0 13px}main{display:block}.doc{margin-top:15px}.bar{flex-wrap:wrap;padding:12px 13px}.bar .actions:last-child{width:100%;justify-content:space-between}.bar button{font-size:13px}h1{font-size:19px}.intro{padding:13px 0}.intro .hint{font-size:12px}.list{display:block}.pick{margin-bottom:9px;width:100%}.section h2{font-size:17px}.grid{gap:8px}.page{padding:16px;font-size:14px}.doc .section{gap:5px}.section{flex-wrap:wrap}.meta .grid{grid-template-columns:minmax(0,1fr)}.meta .trio{grid-template-columns:repeat(3,minmax(0,1fr))}.tag{font-size:11px}.line{gap:5px}.inside,.doc .inside{padding:14px}.bottom{padding:10px}.bottom button{font-size:13px}.bar .actions:last-child .primary{flex:1}}
+@page{size:A4;margin:17mm 19mm}
+@media print{body{background:white}body>*:not(#paper){display:none!important}#paper{display:block;padding:0;font-size:11pt;line-height:1.5}#paper h3{font-size:11pt;margin-top:8pt}#paper h2{font-size:14pt}dialog::backdrop{display:none}}
+
+#slots{display:grid;gap:8px;margin:9px 0}
+.slot{justify-content:flex-start;gap:10px;text-align:left;min-width:0;padding:9px 12px;font-size:14px}
+.slot b,.lane{font-size:13px;color:#09665e;background:#e5f5ef;padding:4px 8px;border-radius:6px;display:flex;align-items:center;gap:6px}
+.slot b{flex:none}.slot span{flex:1}.slot svg{width:15px;color:#51707b}
+.slot:nth-child(2) b,.lane.second{background:#ebeffc;color:#3b528b}
+.slot.empty span{color:#627983;font-weight:400}
+.doc .inside{padding:8px 19px 17px}.doc .part{padding:9px 0}.doc .line{margin:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.pair label{min-width:0}.doc .pair textarea{height:auto;line-height:1.6;resize:vertical;padding:6px 9px;font-size:14px;margin-top:0}
+.doc .pair .lane+textarea{margin-top:6px}.doc .pair label:nth-child(1) textarea{border-left:3px solid #78b7ac}.doc .pair label:nth-child(2) textarea{border-left:3px solid #9dadd8}
+.lane{justify-content:center}.doc .minor{margin-top:4px}.doc .minor:before{display:none}
+.pick:disabled{opacity:1;color:#67787b;background:#f2f4f5;border-color:transparent}.pick:disabled small{color:#6d777b}.pick .tag{margin-right:6px;margin-bottom:4px}.pick:disabled .tag{background:#e5e9eb;color:#65747c}
+#picked{white-space:pre-line}.bottom button{flex:none}#options .pick{scroll-margin:80px 0}
+#summary{font-size:12px;margin-top:5px}
+#suggestions:empty{display:none}#why{margin:7px 0 12px}#suggestions button{font-size:12px}
+@media(max-width:960px){.doc .inside{padding:8px 12px 14px}.pair{gap:8px}.slot{padding:8px}.slot b{font-size:12px}}
+@media(max-width:1080px) and (min-width:761px),(max-width:570px){.pair{grid-template-columns:minmax(0,1fr)}.lane{justify-content:flex-start}.doc .pair textarea{font-size:15px}.doc .pair label:not(:has(.lane))::before{content:"目標１";font-size:12px;color:#09665e}.doc .pair label:nth-child(2):not(:has(.lane))::before{content:"目標２";color:#3b528b}}
+@media(min-width:1081px) and (max-height:830px){.doc .pair textarea{font-size:13.5px;padding:5px 7px;line-height:1.55}.doc .part{padding:5px 0}.pair{margin-top:4px}.doc .minor{margin:0}.doc .section{padding:9px 19px}.section{min-height:48px}.doc .label{font-size:15px}}
+@media print{#paper{font-size:10.5pt;line-height:1.42}#paper h3{margin-top:7pt}#paper h2{margin:12px 0}#paper p{margin-left:1.1em}}
+
+.doc h4.minor{margin-bottom:0}#state{min-height:120px}#chooser .targets{display:grid}.targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.targets button{padding:9px;justify-content:flex-start}.targets button[aria-pressed=true]{box-shadow:0 0 0 1px var(--teal)}
+.nav-home{display:inline-flex;align-items:center;gap:6px;border:1px solid #b8cecc;white-space:nowrap;color:#10665e;font-weight:600;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14px}
+.nav-home:hover{background:#e8f5f1}
+@media(max-width:510px){.panel .inside>.grid:first-child{grid-template-columns:1fr}.panel .inside>.grid:first-child select{font-size:14px}}
+@media(max-width:450px){.nav-home{padding:6px;font-size:12px}.nav-home svg{width:15px}h1{font-size:17px}}
+</style>
+<body>
+<header><div class="wrap bar"><div class="actions"><a class="nav-home" href="./#menu" target="_top"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>メニュー</a><div><div class="over">特別支援教室　／　教員用</div><h1>教育課程届 作成ツール</h1></div></div>
+<div class="actions"><button id="new" data-icon="plus">新規作成</button><button id="copy" data-icon="copy">全文コピー</button><button class="primary" id="preview" data-icon="print">プレビュー・印刷</button></div></div></header>
+<div class="wrap">
+<div class="row intro"><div class="actions"><span class="badge" id="mode">記入例</span><span class="hint" id="help">架空の事例を表示しています。実際の入力は「新規作成」から。</span><button class="quiet mini" id="sample" hidden>記入例を表示</button></div><span class="lock" data-icon="lock">ブラウザ内で処理・自動保存なし</span></div>
+<main>
+<div class="panel"><div class="section"><h2 data-icon="pen">児童・生徒の実態</h2><button id="examples" class="quiet" data-icon="book">実態の文例</button></div>
+<div class="inside">
+<div class="grid"><label>学年<select id="grade"><option value="">選択</option></select></label><label>主な障害種<select id="kind" title="障害種は届出の表記に用います。指導テーマは実態文を基に提案します。"><option value="">選択</option><option>注意欠陥多動性障害（ADHD）</option><option>自閉症（ASD）</option><option>学習障害（LD）</option><option>情緒障害</option><option>言語障害</option><option>弱視</option><option>難聴</option><option>その他・自由入力</option></select></label></div>
+<label id="customLabel" class="field" hidden>障害種の表記<input id="custom" autocomplete="off"></label>
+<div class="field"><div class="line"><label for="state">障害の状態</label><small id="count"></small></div><textarea id="state" rows="4" placeholder="どの場面で、どんな行動や困難が見られますか。本人ができていることも記入できます。"></textarea></div>
+<div class="field"><div class="line"><b class="label" style="margin:0">主訴に対応するテーマ <small id="qty"></small></b><button id="browse" class="quiet mini">一覧から選ぶ ›</button></div>
+<div id="slots">
+<button class="slot" id="slot0" aria-label="主訴1のテーマを選ぶ"></button>
+<button class="slot" id="slot1" aria-label="主訴2のテーマを選ぶ"></button>
+</div>
+<p id="why" class="hint"></p><div class="choices" id="suggestions"></div></div>
+<div id="notice" class="alert" hidden></div>
+<button id="make" class="wide primary" data-icon="write">指導案を反映する</button>
+<details class="sep" id="extra"><summary>届出情報・指導時数・指導期間</summary>
+<div class="meta">
+<div class="grid"><label>氏名（任意・仮名）<input id="name" autocomplete="off" placeholder="公開版では仮名を使用"></label><label>年度<input id="year" placeholder="例　令和8年度"></label></div>
+<div class="grid"><label>提出先<input id="to" placeholder="〇〇教育委員会"></label><label>届出日<input type="date" id="issued"></label></div>
+<div class="grid"><label>学校名<input id="school"></label><label>校長氏名<input id="principal"></label></div>
+<label>文書番号<input id="no"></label>
+<div class="grid trio"><label>週の時数<input id="hours" type="number" min="0" step="any"></label><label>週の回数<input id="times" type="number" min="0" step="any"></label><label>年間時数<input id="total" type="number" min="0" step="any"></label></div>
+<div class="grid"><label>開始日<input id="from" type="date"></label><label>終了日<input id="until" type="date"></label></div>
+</div></details>
+<details class="sep" id="refs"><summary>指導計画の文例を参照（全168事例）</summary><div id="reference"></div></details>
+</div></div>
+<div id="document" class="panel doc">
+<div class="section"><div class="outputhead"><h2 data-icon="page">教育課程届の下書き</h2><span class="tag" id="status">記入例</span></div><button class="quiet mini" data-icon="copy" id="copyplan">項目4〜6をコピー</button></div>
+<div class="inside"><div id="stale" class="alert" hidden></div>
+<div class="part"><div class="line"><h3 class="label"><span class="num">4</span>指導目標</h3><button class="quiet mini" data-copy="goal">コピー</button></div>
+<div class="pair"><label><span class="lane " id="lane0">目標1</span><textarea id="goal0" aria-label="指導目標1" rows="2" placeholder="身に付けたい力を一つ記入"></textarea></label><label><span class="lane second" id="lane1">目標2</span><textarea id="goal1" aria-label="指導目標2" rows="2" placeholder="身に付けたい力を一つ記入"></textarea></label></div>
+<div id="goalNotice" role="status" class="alert" hidden></div></div>
+<div class="part"><div class="line"><h3 class="label"><span class="num">5</span>指導の基本方針</h3></div>
+<div class="line"><h4 class="minor">個別指導</h4><button class="quiet mini" data-copy="one">コピー</button></div><div class="pair"><label><textarea id="one0" aria-label="個別指導1" rows="2" placeholder="個別に確かめること、試す方法"></textarea></label><label><textarea id="one1" aria-label="個別指導2" rows="2" placeholder="個別に確かめること、試す方法"></textarea></label></div>
+<div class="line"><h4 class="minor">小集団指導</h4><button class="quiet mini" data-copy="group">コピー</button></div><div class="pair"><label><textarea id="group0" aria-label="小集団指導1" rows="2" placeholder="仲間と実践する場面と方法"></textarea></label><label><textarea id="group1" aria-label="小集団指導2" rows="2" placeholder="仲間と実践する場面と方法"></textarea></label></div></div>
+<div class="part"><div class="line"><h3 class="label"><span class="num">6</span>主な指導内容</h3><button class="quiet mini" data-copy="activities">コピー</button></div>
+<div class="pair"><label><textarea id="activities0" aria-label="主な指導内容1" rows="2" placeholder="具体的な活動と学ぶこと"></textarea></label><label><textarea id="activities1" aria-label="主な指導内容2" rows="2" placeholder="具体的な活動と学ぶこと"></textarea></label></div></div>
+<p class="hint">同じ番号の目標・方針・活動が対応します。各欄を直接編集できます。</p>
+</div></div></main>
+<footer>試作版 1.1　｜　<a href="https://www.mext.go.jp/kaigisiryo/content/20220906-mxt_tokubetu01-000024864_6.pdf#page=11" target="_blank" rel="noopener noreferrer">参考様式（目黒区教育委員会・11ページ）</a>　｜　教員用の下書きです。提出先の様式に合わせて転記してください。入力内容は外部に送信されず、再読み込みで消えます。</footer>
+</div>
+<dialog id="chooser"><div class="section"><h2 id="ctitle"></h2><button class="close" aria-label="閉じる" data-close>×</button></div><div class="inside"><p class="hint" id="guide"></p><div class="choices targets"><button id="target0"></button><button id="target1"></button></div><input id="query" type="search" placeholder="例　発言、読み、気持ち、援助" aria-label="テーマを検索"><div class="list" id="options"></div></div><div class="bottom row"><small id="picked"></small><button class="primary" id="apply">選択を反映</button></div></dialog>
+<dialog id="check"><div class="section"><h2 data-icon="page">全項目のプレビュー</h2><button class="close" aria-label="閉じる" data-close>×</button></div><div id="warnings" class="alert" style="margin:15px 20px"></div><div class="page" id="view"></div><div class="bottom row"><button data-close>編集に戻る</button><button class="primary" id="print" data-icon="print">印刷・PDF保存</button></div></dialog>
+<dialog id="manual"><div class="section"><h2>文章を選択してコピー</h2><button data-close class="close" aria-label="閉じる">×</button></div><div class="inside"><textarea id="clip" rows="12" readonly aria-label="コピー用の文章"></textarea></div></dialog>
+<div role="status" id="toast"></div><div class="page" id="paper"></div>
+<script>
+const profiles=[
+ [
+  "話を聞いてから発言する",
+  "33,34,61,68",
+  "発言 割り込 さえぎ 遮 話の途中 最後まで聞 話し終 話し出 話し始 話題 話し続 一方的 順番を待た 口を挟 話合 話し合 話し中 話している途中 割りこ 話に入 話を聞か",
+  "話合いで、相手が話し終わる前に発言し、自分の話を続けることがある。",
+  "相手の話を最後まで聞き、話題に沿って自分の考えを伝えられるようにする。",
+  "会話の場面を再現し、相手の話の区切りや表情を手掛かりに、話し始めるタイミングを確かめる。",
+  "友達の意見を受け止めてから自分の考えを伝える機会を設ける。",
+  "話し手と聞き手を交替し、話の区切りを確かめる練習",
+  "友達の意見に質問や自分の考えを添えて応答する話合い"
+ ],
+ [
+  "困ったときに助けを求める",
+  "25,26,27,32,101,124",
+  "援助 助け 質問 分から わから 聞き返 人に聞 尋ね 教えて 聞け 手が止 困って 相談 言い出 ヘルプ 言えない 助けて",
+  "課題の手順が分からないときに、質問できずに手が止まることがある。",
+  "学習中に分からない箇所を確かめ、相手に必要な助けを求められるようにする。",
+  "課題のどこまで進めたかを一緒に整理し、説明を求める言葉や合図を本人と選ぶ。",
+  "互いに手順を確認する時間を設け、必要な情報を友達や教員に尋ねる経験を積めるようにする。",
+  "手順表でつまずいた箇所に印を付け、質問の仕方を選ぶ練習",
+  "情報を分担し、足りない情報を相手に尋ねて完成させる共同作業"
+ ],
+ [
+  "気持ちを捉えて伝える",
+  "1,2,3,4,5,6,7,8,50",
+  "感情 気持ち 表現 言葉に 言語化 悲し もやもや 伝えられ",
+  "出来事を振り返るときに、自分がどのような気持ちだったかを表すことが難しい。",
+  "身近な出来事とそのときの気持ちを結び付け、自分に合う方法で伝えられるようにする。",
+  "場面絵や表情を手掛かりに、出来事と気持ちを分けて整理し、言葉や絵で表す方法を試す。",
+  "同じ場面でも感じ方が異なることに触れ、自分の気持ちを伝えられるようにする。",
+  "出来事の前後で気持ちの強さを図に表す学習",
+  "場面絵を見て登場人物の気持ちを選び、感じ方を比べる活動"
+ ],
+ [
+  "高ぶった気持ちを整える",
+  "9,10,11,13,14,16,93",
+  "怒 かっと カッと 勝敗 負け 乱暴 大声 高ぶ パニック 気持ちの切 かんしゃく 癇癪 手が出 イライラ",
+  "勝敗のある活動で負けた後、気持ちが高ぶり、次の活動に移るまでに時間がかかる。",
+  "気持ちが高ぶる兆しに気付き、落ち着くための方法を選んで活動に戻れるようにする。",
+  "気持ちの変化を図で振り返り、休憩の合図や場を離れる方法、再開の目安を本人と決める。",
+  "途中で休憩を選べるようにし、気持ちが整ったときに役割に戻る経験を重ねる。",
+  "身体の変化を手掛かりに休憩や深呼吸を選ぶ練習",
+  "進行を一時止め、再開の合図を伝えて活動に戻る練習"
+ ],
+ [
+  "変更時の見通しをもつ",
+  "17,18,22,23,64,121,128",
+  "変更 予定の 予定が 見通し 初めて 急な いつもと こだわり 戸惑 不確実 普段と",
+  "予定が変わると、次に何をすればよいか分からず、活動に移れないことがある。",
+  "予定の変更点を確かめ、次の行動や代わりの方法を選んで活動に移れるようにする。",
+  "変更前後の予定を並べ、変わる部分と変わらない部分を確認し、次にすることを整理する。",
+  "活動の順序や役割が変わる際に、友達と変更点を確認して取り組めるようにする。",
+  "予定表の変更箇所を見つけて次の行動を選ぶ学習",
+  "担当や順序を入れ替え、互いの役割を確かめて進める共同作業"
+ ],
+ [
+  "不安を伝えて参加を調整する",
+  "19,20,24,31,87,95,119",
+  "不安 緊張 休憩 疲れ 体調 行事 集会 テスト前 トイレ 痛み",
+  "人が多い場面で緊張しても、休憩したいことを周囲に伝えにくい。",
+  "体調や不安の変化に気付き、必要な休憩や参加方法を相談できるようにする。",
+  "身体の様子と負担の程度を振り返り、信頼できる大人に伝える合図や休む場所を決める。",
+  "本人が周囲に事情を説明せずに合図を使い、休憩や役割の変更を選べるようにする。",
+  "活動前後に体調や不安の程度を図で確かめる学習",
+  "活動の途中で教員に合図を送り、参加方法を選び直す練習"
+ ],
+ [
+  "希望や断り方を伝える",
+  "28,30,35,136",
+  "断れ 断り 断る 頼ま 希望 要望 自分の意思 延長 待って 考える時間",
+  "友達から誘われたときに、自分の希望を伝えたり断ったりすることが難しい。",
+  "相手からの働き掛けに対して、自分の希望や必要な時間を伝えられるようにする。",
+  "依頼や誘いを受ける場面を取り上げ、断る、待ってもらう、代案を伝えるなどの表し方を比べる。",
+  "互いの希望を尊重しながら、依頼への返答や活動の終え方を選べるようにする。",
+  "場面に応じて自分の希望を表す言葉や合図を選ぶ学習",
+  "依頼する役と応じる役を交替し、返答を試す活動"
+ ],
+ [
+  "相手に合わせて話す",
+  "36,37,39,40",
+  "声の大き 声量 距離 近すぎ 言葉遣い 言葉づかい 伝わら 大きな声",
+  "相手との距離や周囲の状況に合わせて、声の大きさを調整することが難しい。",
+  "相手の反応や周囲の状況に合わせ、声の大きさや話し方を調整できるようにする。",
+  "場面を変えて話し方を試し、声の届き方や相手との距離、言葉の選び方を確かめる。",
+  "聞き取りやすかった点を互いに伝え、相手の反応に応じて話し方を工夫できるようにする。",
+  "距離や相手を変えて、伝わりやすい話し方を比較する学習",
+  "聞き手の反応を確かめて説明し直す伝言活動"
+ ],
+ [
+  "相手の意図を確かめる",
+  "41,42,43,44,45,46,49",
+  "意図 わざと 悪意 表情 誤解 冗談 相手の気持ち 受け止め 思い込 やめて 嫌が",
+  "友達の行動を自分への意地悪だと受け取り、相手の意図を確かめないまま言い返すことがある。",
+  "相手の言葉や行動と自分の受け止め方を分け、相手の思いを確かめて応じられるようにする。",
+  "場面絵を用い、実際に見聞きしたことと推測を分け、複数の受け止め方を考える。",
+  "役割を交替し、相手の反応に気付いたときに行動を止めたり意図を尋ねたりできるようにする。",
+  "場面の前後を比べ、言動の理由を複数考える学習",
+  "行き違いが起きる場面で相手の意図を確かめる役割演技"
+ ],
+ [
+  "友達との活動に加わる",
+  "47,48,57,60,62,159",
+  "遊び 入れ 仲間 集団参加 グループ 役割 ルール 協力 輪に 一緒に",
+  "友達の遊びに加わりたいときに、入り方が分からず、離れて見ていることがある。",
+  "活動の進め方や役割を確かめ、自分に合った方法で友達との活動に参加できるようにする。",
+  "参加したい場面を取り上げ、参加を申し出る方法や取り組めそうな役割を本人と選ぶ。",
+  "進め方と役割を共有し、本人が参加の仕方を選び、友達と協力できるようにする。",
+  "活動に加わる合図や断られたときの選択肢を試す練習",
+  "役割を分担し、決めた手順で一つの課題を仕上げる活動"
+ ],
+ [
+  "意見の違いを調整する",
+  "51,122",
+  "折り合 意見が 意見の違 自分の考えを押 譲れ 自分の案",
+  "友達と意見が違うと、自分の案を繰り返し、次の進め方が決まらないことがある。",
+  "自分と相手の希望を比べ、双方が納得できる進め方を相談して決められるようにする。",
+  "互いの案を図に表し、共通点と異なる点を整理して、組み合わせる方法を一緒に考える。",
+  "互いの提案を聞き、案を組み合わせたり順番に試したりして合意する機会を設ける。",
+  "二つの案からそれぞれ生かしたい点を選ぶ学習",
+  "役割や手順について複数の案を出し、折り合いをつける話合い"
+ ],
+ [
+  "トラブルの後に関係を整える",
+  "15,52,53,54,55,56,125",
+  "トラブル けんか 喧嘩 仲直り もめ 謝 仲介 やり返 休み時間",
+  "友達との行き違いが起きたときに、何があったかを説明し、解決方法を相談することが難しい。",
+  "行き違いが起きたときに、必要に応じて大人に相談し、次の関わり方を選べるようにする。",
+  "架空の場面を用い、距離を取る、経緯を伝える、仲介を頼むなどの方法を整理する。",
+  "互いの立場から出来事を振り返り、安心して活動を続けるための約束を相談できるようにする。",
+  "出来事を順に並べて第三者に相談する練習",
+  "行き違いの後に互いの希望を確かめ、次の行動を選ぶ役割演技"
+ ],
+ [
+  "全体指示から行動に移す",
+  "58,65,127,130,131,138",
+  "一斉 全体 指示 聞き逃 聞き漏 聞きもら 取りかか 取り掛 取り組み始 着手 始められ 声掛 声かけ 口頭",
+  "一斉に複数の指示を受けると、最初に何をするか分からず、個別の声掛けを待つことがある。",
+  "全体への指示から必要な行動を取り出し、順序を確かめて自分から取り掛かれるようにする。",
+  "短い指示を絵やメモに置き換え、最初にすることを選んでから動く手順を練習する。",
+  "共通の説明を聞いた後、手順表で自分の作業を確かめ、取り掛かれるようにする。",
+  "口頭の指示を行動ごとに分け、順序を並べる学習",
+  "全体への説明を基に、担当する用具を準備して作業を始める活動"
+ ],
+ [
+  "活動を切り替える",
+  "59,63,88",
+  "切替 切り替 順番 待てない 終了 移動 次の活動 片付けに",
+  "活動の終わりを告げられても、それまでの作業を続け、次の準備が遅れることがある。",
+  "活動の始まりと終わりの合図を捉え、順番や次の予定に合わせて行動を切り替えられるようにする。",
+  "活動を終える目安と次の準備を見える形で示し、予告を手掛かりに切り替える方法を確かめる。",
+  "合図や順番を共有し、交替の際に道具を引き継いで次の役割に移れるようにする。",
+  "予定表や時計を使い、作業の区切りと次の行動を確かめる練習",
+  "順番に役割を交替し、合図に合わせて準備や片付けを行う活動"
+ ],
+ [
+  "注意を戻し、課題を続ける",
+  "66,67,69,70,71,72,92,96,133",
+  "集中 注意が 注意を向 注意力 注意散漫 気が散 気を取 それる それや 逸れ 離席 立ち歩 落ち着き 手遊び 中断 周囲の音 周囲の動 席を",
+  "周囲の音や人の動きに注意が向くと、取り組んでいた課題に戻るまでに時間がかかる。",
+  "注意がそれたときに取り組んでいた箇所を確かめ、自分に合う方法で課題を再開できるようにする。",
+  "作業の区切りに印を付け、短い休憩や手元の目印を使って課題に戻る方法を試す。",
+  "互いの進み具合を確認する機会を設け、中断後も担当の作業を再開できるようにする。",
+  "作業中の箇所を記録し、休憩後に続きを見つける練習",
+  "分担表を使い、話合いと作業を切り替えながら進める共同活動"
+ ],
+ [
+  "課題を分けて計画する",
+  "73,74,75,80,104,150",
+  "計画 優先 見積 時間配分 間に合 時間内 量が 多い課題 多く 課題の量 手順 小分け 締切",
+  "課題の量が多いと、どこから始めるかを決められず、時間内に終わらないことがある。",
+  "課題を取り組みやすい量に分け、時間と進み具合に応じて順序や計画を調整できるようにする。",
+  "課題の全体を見渡して区切りを決め、予想した時間と実際の時間を比べて計画を見直す。",
+  "必要な作業を分担し、途中で進み具合を伝え合って手順を見直せるようにする。",
+  "課題を工程に分け、優先順位と所要時間を考える学習",
+  "予定と進み具合を照らし合わせ、作業の順序を相談し直す活動"
+ ],
+ [
+  "持ち物や提出物を管理する",
+  "76,77,78,79,81,82,83",
+  "忘れ物 忘れる 忘れやす 紛失 持ち物 なくす 提出 整理 整頓 片付 片づ 宿題 準備",
+  "授業の準備や片付けの際に、必要な物をそろえたり、使った物を元に戻したりすることが難しい。",
+  "持ち物や提出物を一覧と照らし合わせ、必要な準備や片付けを自分で確認できるようにする。",
+  "持ち物の置き場所と確認の順序を本人と決め、写真や一覧を使って過不足を確かめる。",
+  "用具の準備や返却を分担し、互いに完了を報告して不足に気付けるようにする。",
+  "時間割や提出予定から必要な物を選び、一覧に印を付ける学習",
+  "用具を準備し、終了後に一覧と照合して返却する係活動"
+ ],
+ [
+  "生活の手順を整える",
+  "84,85,86",
+  "着替 身支度 衣服 清潔 手洗 給食 生活習慣 身だしなみ",
+  "日常の身支度で、途中の手順が抜け、次にすることを確認し直すことがある。",
+  "場面に応じた身支度や生活上の手順を確かめ、自分で必要な準備を進められるようにする。",
+  "写真を並べて動作の順序を整理し、振り返りながら準備の不足に気付く方法を試す。",
+  "共通の手順を見える位置に示し、周囲とタイミングを合わせて準備や片付けを進められるようにする。",
+  "生活場面の写真から必要な準備と終了の目安を選ぶ学習",
+  "係の仕事を分担し、手順に沿って準備と片付けをする活動"
+ ],
+ [
+  "感覚の負担を調整する",
+  "89,90,91,107",
+  "大きな音 騒が ざわ 音が 音に 過敏 まぶし 光が 触れ 触ら 感覚 刺激",
+  "周囲の音が重なると説明を聞き取りにくくなり、活動を続けることが難しい。",
+  "音や光、触感などの負担に気付き、自分に合った環境や用具を選んで伝えられるようにする。",
+  "負担を感じる条件を本人と整理し、座る位置や使用する用具を変えたときの違いを確かめる。",
+  "参加する位置や素材を選べるようにし、必要に応じて調整を申し出る機会を設ける。",
+  "場所や用具による取り組みやすさの違いを比べる学習",
+  "自分に合う位置や材料を選び、必要な変更を相談しながら進める活動"
+ ],
+ [
+  "失敗した後に試し直す",
+  "12,97,98,99,100,108",
+  "失敗 間違 誤り 修正 苦手 投げ出 失敗を恐 やりたくない 完璧 自信 やり直",
+  "間違いを指摘されると、作業を中断し、やり直しに取り掛かりにくい。",
+  "難しい課題や間違いに出合ったときに、取り組める箇所や方法を選び、試し直せるようにする。",
+  "途中までできた点を本人と確かめ、取り組む量やヒントを選んで再度試す機会を設ける。",
+  "複数の進め方を認め、友達の工夫を参考に自分の方法を見直せるようにする。",
+  "途中の過程からできた点と見直す点を選ぶ学習",
+  "試作品を比べ、改善する箇所を相談して作り直す活動"
+ ],
+ [
+  "自分に合う工夫を見つける",
+  "105,106,109,110,111,112,123,126,151,152",
+  "得意 自己理解 自己肯定 振り返 成長 配慮 自分に合 在籍学級 家庭 般化",
+  "活動を振り返る際、自分ができたことや役に立った工夫を具体的に伝えることが難しい。",
+  "自分の得意なことや役立った工夫を振り返り、別の場面でも必要な方法を選べるようにする。",
+  "活動記録や作品を見比べ、うまくいった条件を整理し、学級でも使いたい工夫を本人と選ぶ。",
+  "それぞれの取り組み方を認め合い、自分の得意な役割や必要な支援を伝えられるようにする。",
+  "活動の前後を比べ、役立った方法と次に試す工夫を記録する学習",
+  "得意なことを生かして役割を選び、工夫した点を伝え合う活動"
+ ],
+ [
+  "安心して学校の活動に参加する",
+  "21,113,114,115,116,117,118,120",
+  "登校 不登校 欠席 遅刻 朝の 教室に 入室 教室へ 別室 行きしぶ 休み明け",
+  "登校後、学級の活動にどのように加わればよいか迷い、教室に入るまでに時間がかかる。",
+  "その日の体調や予定を確かめ、安心して取り組める活動や参加方法を自分で選べるようにする。",
+  "一日の予定を本人と確認し、参加する場所や時間、相談できる相手を選べるようにする。",
+  "見学や途中参加も含めて関わり方を選べる場を設け、無理のない範囲で友達と活動できるようにする。",
+  "一日の予定表から参加したい活動と休む場所を選ぶ学習",
+  "見学や分担から参加方法を選び、活動後に安心できた条件を確かめる学習"
+ ],
+ [
+  "説明の要点を捉える",
+  "129,132,134,137,139,140,143",
+  "要点 大事な 大切な 情報 説明 曖昧 あいまい 言葉の意味 理解し 指示語",
+  "説明の中から重要な情報を選び、何を求められているかを捉えることが難しい。",
+  "説明の中から必要な情報を選び、曖昧な部分を確かめて内容を捉えられるようにする。",
+  "短い文や図を照らし合わせ、目的と手順を表す言葉に印を付け、分かりにくい部分を確かめる。",
+  "説明を聞いた後に大事な点を伝え合い、足りない情報を互いに質問できるようにする。",
+  "説明文の要点を選び、絵や短い言葉に置き換える学習",
+  "異なる説明から必要な情報を持ち寄り、手順を復元する活動"
+ ],
+ [
+  "順序や理由を整理して伝える",
+  "38,135,141,142,144",
+  "順序 順番に話 話が 長く 経緯 まとま 理由 因果 推測 説明する",
+  "体験したことを説明するとき、出来事の順序が前後し、相手に経緯が伝わりにくい。",
+  "出来事の順序や理由を整理し、相手に必要な情報を選んで伝えられるようにする。",
+  "場面を時系列に並べ、起きたこととその理由を図や短い文で整理する。",
+  "聞き手が分からなかった点を確かめ、情報を補ったり順序を変えたりして説明できるようにする。",
+  "場面絵を並べて出来事のつながりと理由を考える学習",
+  "聞き手の質問を受け、順序や説明を補って伝え直す活動"
+ ],
+ [
+  "読みやすい方法を選ぶ",
+  "145,163",
+  "読み 読む 読め 行を 行飛ば 文字を追 音読 読解",
+  "文章を読むとき、読んでいる行を見失い、内容を追いにくいことがある。",
+  "文章の長さや読みやすさに応じて補助の方法を選び、必要な情報を読み取れるようにする。",
+  "同じ文章で行の目印や文字の拡大、読み上げを試し、内容の捉えやすさを本人と確かめる。",
+  "各自が読みやすい形式で資料を確認し、必要な情報を持ち寄って課題に取り組めるようにする。",
+  "行の目印や読み上げを使い、目的の箇所を探す学習",
+  "分担して資料から手掛かりを見つけ、互いの情報をつなぐ活動"
+ ],
+ [
+  "書き方や記録方法を選ぶ",
+  "102,103,146,147,164,167",
+  "書字 書く 書き 書け 板書 写す 写し ノート 記録 入力 漢字 文字を書く",
+  "板書を写すのに時間がかかり、説明を聞きながら必要な内容を記録することが難しい。",
+  "記録する内容を選び、手書きや端末など自分に合った方法で考えや要点を残せるようにする。",
+  "記入枠や手元の見本、端末入力を試し、書く量と記録したい内容に合う方法を選ぶ。",
+  "話合いの要点を自分で選んだ方法で記録し、友達と内容を確かめ合えるようにする。",
+  "同じ内容を手書きや端末で記録し、負担と見直しやすさを比べる学習",
+  "話合いで決まったことを分担して記録し、互いに確認する活動"
+ ],
+ [
+  "問題の条件を整理する",
+  "148,149",
+  "文章題 数量 数直線 数学 算数 計算 問題文 図表 テストで",
+  "文章題を読むと、分かっていることと求めることを区別しにくく、解き方を選ぶのに時間がかかる。",
+  "問題の条件と求められることを区別し、図や表を使って関係を整理できるようにする。",
+  "問題文の情報に印を付け、関係を図や表に置き換えて、着手の順序と確認方法を考える。",
+  "同じ課題を表した図や表を比べ、分かりやすい整理の仕方を選べるようにする。",
+  "条件と問いを色分けし、対応関係を図に表す学習",
+  "手掛かりを分担して一つの表にまとめ、条件を確かめる活動"
+ ],
+ [
+  "安心できる方法で意思を示す",
+  "29,153,154,155,156,157,158,160",
+  "かん黙 緘黙 声が 声を出 発声 発話 話せ 指差 筆談 固ま 応答 返事",
+  "質問されたとき、声を出しにくく、答えを相手に伝えるまでに時間がかかる。",
+  "安心して使える方法を場面に応じて選び、希望や質問への答えを相手に示せるようにする。",
+  "発声を求めず、指差しや筆談、端末などを本人と試し、応じやすい相手や条件を確かめる。",
+  "本人の同意を得た役割と相手を設定し、声を出さずに選択や意思表示ができるようにする。",
+  "絵や文字の選択肢から自分に合った応答方法を試す学習",
+  "カードや端末で選んだ内容を示し、仲間と一緒に進める活動"
+ ],
+ [
+  "姿勢や用具を調整する",
+  "94,161,162,165,166,168",
+  "不器用 道具 用具 はさみ 定規 力加減 姿勢 手先 筆圧 目と手",
+  "手先を使う作業で力加減を調整しにくく、作業の途中で手が疲れることがある。",
+  "作業中の姿勢や手の疲れに気付き、用具の使い方や休憩を調整しながら取り組めるようにする。",
+  "机や用紙の位置、用具の持ち方を変え、力を入れ過ぎず操作しやすい条件を探る。",
+  "扱いやすい用具や工程を選べるようにし、必要に応じて作業を交替しながら参加できるようにする。",
+  "姿勢や補助具を変え、線を引く、切るなどの操作を比べる学習",
+  "材料や用具を選び、作業を分担して一つの作品を仕上げる活動"
+ ]
+], db=[
+ [
+  1,
+  "感情の認識・言語化",
+  "基本感情を選ぶ",
+  "出来事の後、自分の気持ちを「うれしい・悲しい・不安・怒り」から選んで伝えることができる。",
+  "活動の前後に感情カードを提示し、表情、出来事、気持ちを対応させる。言葉が出にくい場合は指差しやカード提出でもよいことにする。"
+ ],
+ [
+  2,
+  "感情の認識・言語化",
+  "身体のサインに気付く",
+  "怒りや不安が強くなる前の身体の変化を一つ以上言葉や絵で表すことができる。",
+  "「胸がどきどきする」「手に力が入る」等の身体反応を一覧にし、落ち着いた後に出来事と身体の変化を振り返る。"
+ ],
+ [
+  3,
+  "感情の認識・言語化",
+  "気持ちの強さを数値化する",
+  "自分の気持ちの強さを5段階の感情温度計から選び、教師に示すことができる。",
+  "穏やかな時に学校場面の絵を分類し、実際の生活でも同じ温度計を使用する。選んだ理由は一言または指差しで確認する。"
+ ],
+ [
+  4,
+  "感情の認識・言語化",
+  "複数の気持ちを捉える",
+  "一つの出来事に二つの気持ちが同時に生じることを理解し、自分の例を一つ挙げることができる。",
+  "「楽しみだけれど心配」等の両価的な場面絵を用い、二色のカードで気持ちを並べる。本人の経験と結び付けて話し合う。"
+ ],
+ [
+  5,
+  "感情の認識・言語化",
+  "きっかけを整理する",
+  "気持ちが大きく変化したきっかけを、出来事の中から一つ特定することができる。",
+  "写真や簡単な漫画を用い、「その前に何があったか」を時系列で確認する。事実と推測を色分けして整理する。"
+ ],
+ [
+  6,
+  "感情の認識・言語化",
+  "出来事と気持ちを分ける",
+  "出来事と自分の気持ちを別の欄に記入または選択して整理することができる。",
+  "「見たこと・聞いたこと」と「思ったこと・感じたこと」の二欄シートを使い、教師が一項目ずつ質問する。"
+ ],
+ [
+  7,
+  "感情の認識・言語化",
+  "自分と相手の気持ちを分ける",
+  "同じ出来事でも自分と相手の気持ちが異なる場合があることを説明できる。",
+  "人物ごとに吹き出しの色を変えた場面絵を用い、自分役と相手役の気持ちを一つずつ選ぶ。"
+ ],
+ [
+  8,
+  "感情の認識・言語化",
+  "後から気持ちを伝える",
+  "その場で言えなかった気持ちを、落ち着いた後に言葉、絵、メモのいずれかで伝えることができる。",
+  "振り返りの時刻と相手を決め、選べる表出方法を用意する。教師は評価せずに受け止め、必要な対応を一緒に考える。"
+ ],
+ [
+  9,
+  "感情調整・怒りへの対応",
+  "落ち着き方を選ぶ",
+  "気持ちが高ぶった時、自分に合う落ち着き方を二つの選択肢から選んで実行することができる。",
+  "深呼吸、水を飲む、数える、静かな席へ移る等を試し、本人が有効と感じた方法をカードにして携帯する。"
+ ],
+ [
+  10,
+  "感情調整・怒りへの対応",
+  "止まる・離れる・伝える",
+  "腹が立った時、相手に手を出さず「止まる・離れる・伝える」の順で行動することができる。",
+  "三段階のカードを机や名札ケースに入れ、教師とのロールプレイから友達を含む場面へ段階的に広げる。"
+ ],
+ [
+  11,
+  "感情調整・怒りへの対応",
+  "高ぶる前に合図する",
+  "怒りや不安が大きくなる前に、決めたカードや手の合図で教師へ知らせることができる。",
+  "本人と相談して目立ちにくい合図を決め、担当者間で受け止め方を統一する。合図後はすぐに選択肢を示す。"
+ ],
+ [
+  12,
+  "感情調整・怒りへの対応",
+  "注意や修正を受け入れる",
+  "誤りを指摘された時、課題を投げ出さず一か所を修正してから次の活動へ進むことができる。",
+  "できている点を先に伝え、修正箇所を一つだけ示す。「間違いは直せばよい」と共通の言葉で確認する。"
+ ],
+ [
+  13,
+  "感情調整・怒りへの対応",
+  "負けた後に切り替える",
+  "勝敗のある活動で負けても、決めた言葉や行動を使って最後まで参加することができる。",
+  "活動前に勝敗の可能性と終了条件を確認し、「次は頑張る」「拍手する」等の切替え行動を練習する。"
+ ],
+ [
+  14,
+  "感情調整・怒りへの対応",
+  "思い通りでない状況を待つ",
+  "希望がすぐに通らない時、タイマーを見ながら1分間待ち、その後に希望を伝え直すことができる。",
+  "待つ時間を短く設定し、待っている間に見るカードや行う活動を用意する。待てた時は行動を具体的に認める。"
+ ],
+ [
+  15,
+  "感情調整・怒りへの対応",
+  "爆発後に関係を修復する",
+  "大声や乱暴な行動の後、落ち着いてから相手への説明や謝罪を一つ行うことができる。",
+  "「何があった・相手はどう感じた・次はどうする」の三項目を確認し、選択肢から修復行動を選ばせる。"
+ ],
+ [
+  16,
+  "感情調整・怒りへの対応",
+  "クールダウン後に戻る",
+  "クールダウンを利用した後、決めた時刻または合図で活動場所へ戻ることができる。",
+  "退室前に戻る時刻と戻り方を確認し、タイマーと「戻るカード」を使用する。戻った直後は小さな課題から再開する。"
+ ],
+ [
+  17,
+  "不安・予定変更への対応",
+  "予定変更を確認する",
+  "予定が変わった時、変更点と変わらない点を確認し、次の活動へ移ることができる。",
+  "変更箇所を色や付箋で示し、「変わったこと」「同じこと」を分けて説明する。本人が予定表を直す機会を設ける。"
+ ],
+ [
+  18,
+  "不安・予定変更への対応",
+  "初めての活動へ参加する",
+  "初めての場所や活動について見通しをもち、決めた時間まで参加することができる。",
+  "写真、動画、手順表で場所、内容、終了時刻を事前に知らせ、途中で休める方法も確認しておく。"
+ ],
+ [
+  19,
+  "不安・予定変更への対応",
+  "集会や行事の不安を調整する",
+  "人の多い行事で、自分に合う座席や休憩方法を選び、参加時間を少しずつ延ばすことができる。",
+  "出入口付近、後方席、別室視聴等の選択肢を示し、参加時間を本人と決める。終了後は負担を振り返る。"
+ ],
+ [
+  20,
+  "不安・予定変更への対応",
+  "テスト前の不安を伝える",
+  "テストや難しい課題の前に、不安の程度と必要な支援を教師へ伝えることができる。",
+  "開始前に不安尺度を確認し、問題量、順序、休憩の選択肢を示す。最初は解きやすい問題から始める。"
+ ],
+ [
+  21,
+  "不安・予定変更への対応",
+  "登校後の安心手順を使う",
+  "登校時に不安がある時、決めた場所で予定を確認してから在籍学級へ移動することができる。",
+  "チェックイン場所、対応者、確認項目、教室へ入る時刻を固定し、短い手順カードにまとめる。"
+ ],
+ [
+  22,
+  "不安・予定変更への対応",
+  "事前に見通しを求める",
+  "不安を感じる活動について、事前に「何をするか教えてください」と尋ねることができる。",
+  "予定が不明な場面をロールプレイし、質問文をカード化する。質問された教師は簡潔に見通しを示す。"
+ ],
+ [
+  23,
+  "不安・予定変更への対応",
+  "小さな不確実さを受け入れる",
+  "全てが事前に分からない場面でも、「分からない部分が一つある」状態で活動を始めることができる。",
+  "確定している情報と未定の情報を分け、未定部分の確認時刻を示す。短時間の活動から成功経験を積む。"
+ ],
+ [
+  24,
+  "不安・予定変更への対応",
+  "不安時に休憩を申し出る",
+  "不安や緊張が強まった時、無断で離れず休憩の希望と戻る目安を伝えることができる。",
+  "休憩カードに場所と時間の欄を設け、提出後に移動する手順を練習する。戻る時は短い課題から始める。"
+ ],
+ [
+  25,
+  "援助要求・意思表出",
+  "分からないと伝える",
+  "課題が分からない時、「分かりません」「教えてください」と教師に伝えることができる。",
+  "机上に言葉カードを置き、意図的に少し難しい課題を設定して援助要求を練習する。伝えた直後に具体的な支援を返す。"
+ ],
+ [
+  26,
+  "援助要求・意思表出",
+  "もう一度を求める",
+  "指示を聞き取れなかった時、「もう一度お願いします」と聞き直すことができる。",
+  "長さや声量を調整した指示を意図的に提示し、聞き直すロールプレイを行う。聞き直しを肯定的に評価する。"
+ ],
+ [
+  27,
+  "援助要求・意思表出",
+  "必要な支援を具体化する",
+  "困った時、「どこが」「どうなると助かるか」を一つ具体的に伝えることができる。",
+  "「読む・書く・待つ・説明」等の困り方カードと、「手本・時間・場所」等の支援カードを組み合わせる。"
+ ],
+ [
+  28,
+  "援助要求・意思表出",
+  "穏やかに断る",
+  "したくないことや難しい依頼に対し、理由または代案を添えて穏やかに断ることができる。",
+  "「今はしません」「後ならできます」等の断り方を複数提示し、教師役と友達役で練習する。"
+ ],
+ [
+  29,
+  "援助要求・意思表出",
+  "表出手段を選ぶ",
+  "言葉が出にくい時、カード、指差し、メモの中から使える方法を選んで意思を伝えることができる。",
+  "三つの手段を常に同じ場所へ置き、どの方法でも伝達として受け止める。使用後に本人と使いやすさを振り返る。"
+ ],
+ [
+  30,
+  "援助要求・意思表出",
+  "時間の延長を依頼する",
+  "時間内に終わりそうにない時、終了前に「あと○分ください」と申し出ることができる。",
+  "残り時間を視覚化し、延長できる範囲を事前に示す。残り2分の時点で確認する練習を行う。"
+ ],
+ [
+  31,
+  "援助要求・意思表出",
+  "体調や疲れを伝える",
+  "痛み、疲れ、眠気等の体調変化を、程度とともに教師へ伝えることができる。",
+  "身体図と三段階尺度を使い、「どこ・どのくらい」を示す練習をする。日常の健康観察でも同じ様式を用いる。"
+ ],
+ [
+  32,
+  "援助要求・意思表出",
+  "慣れない大人に尋ねる",
+  "担任以外の教員や職員に、必要な用件を短い文で伝えることができる。",
+  "職員室や専科教室を想定し、呼び掛け、用件、礼の順で練習する。最初は教師が同行し、徐々に距離を取る。"
+ ],
+ [
+  33,
+  "会話・コミュニケーション",
+  "話す順番を待つ",
+  "相手が話し終わるまで待ち、合図の後に自分の話を始めることができる。",
+  "話す人・聞く人カードを用い、短い交互会話から始める。待てた行動をその場で具体的に認める。"
+ ],
+ [
+  34,
+  "会話・コミュニケーション",
+  "相手と話題を共有する",
+  "自分の好きな話題を一方的に続けず、相手に一回質問してから話を続けることができる。",
+  "「話す一回・質問一回」の見本を示し、興味のある題材でロールプレイする。会話回数を視覚化する。"
+ ],
+ [
+  35,
+  "会話・コミュニケーション",
+  "会話を終える",
+  "会話や遊びを終える時、「またね」「今は終わります」等の言葉で区切ることができる。",
+  "開始と終了の合図を含む会話練習を行い、終わりの表現を二つから選ばせる。"
+ ],
+ [
+  36,
+  "会話・コミュニケーション",
+  "声の大きさを調整する",
+  "場所と相手に応じて、声の大きさを三段階から選び調整することができる。",
+  "教室、図書室、校庭の写真と声量メーターを対応させ、実際の場所で短い練習を行う。"
+ ],
+ [
+  37,
+  "会話・コミュニケーション",
+  "適切な距離で話す",
+  "相手との間に腕一本分程度の距離を保って話すことができる。",
+  "床の印やフープで距離を可視化し、相手が下がる表情や動きにも注目させる。"
+ ],
+ [
+  38,
+  "会話・コミュニケーション",
+  "要点を短く伝える",
+  "出来事を「いつ・どこで・誰が・何をした」の項目に沿って短く説明することができる。",
+  "四項目カードを並べてから話し、教師は不足する情報だけを質問する。話す時間は1分程度にする。"
+ ],
+ [
+  39,
+  "会話・コミュニケーション",
+  "伝わったか確認する",
+  "相手が分かっていない表情をした時、「分かった？」「もう一度言うね」と確認できる。",
+  "分かりにくい説明の動画を見て、相手の表情を観察する。確認の言葉を使うロールプレイを行う。"
+ ],
+ [
+  40,
+  "会話・コミュニケーション",
+  "場に応じた言葉遣いを使う",
+  "教師、友達、年下の児童など相手に応じて、基本的な言葉遣いを選ぶことができる。",
+  "同じ用件を相手別に言い換えるカードを使い、校内の実際の場面で練習する。"
+ ],
+ [
+  41,
+  "他者理解・ソーシャルスキル",
+  "複数の意図を考える",
+  "相手の行動について、悪意以外を含む二つの意図の可能性を考えることができる。",
+  "変顔、笑う、近付く等の場面絵を用い、「からかい」「楽しませたい」等の選択肢を比較する。"
+ ],
+ [
+  42,
+  "他者理解・ソーシャルスキル",
+  "表情や姿勢から気持ちを読む",
+  "相手の表情、視線、姿勢から、気持ちを一つ以上推測することができる。",
+  "顔だけでなく全身が分かる写真を使い、根拠となる部分を指差して答える。"
+ ],
+ [
+  43,
+  "他者理解・ソーシャルスキル",
+  "冗談と本気を区別する",
+  "声の調子や状況を手掛かりに、冗談と本気の可能性を考えることができる。",
+  "短い動画を見て、表情、声、前後関係を三つの手掛かりとして整理する。分からない時の確認表現も練習する。"
+ ],
+ [
+  44,
+  "他者理解・ソーシャルスキル",
+  "故意と偶然を考える",
+  "物が当たる、順番が重なる等の場面で、故意か偶然かを事実から考えることができる。",
+  "動きの前後が分かる連続絵を用い、見えた事実と分からないことを分けて確認する。"
+ ],
+ [
+  45,
+  "他者理解・ソーシャルスキル",
+  "相手の立場で考える",
+  "トラブル場面で、相手の立場から見た出来事と気持ちを一つ説明することができる。",
+  "役割を交代するロールプレイを行い、双方の見え方を人物別のシートに記入する。"
+ ],
+ [
+  46,
+  "他者理解・ソーシャルスキル",
+  "やめての合図で止める",
+  "相手が「やめて」と言う、嫌な表情をする、離れる時に、自分の行動を止めることができる。",
+  "三つの停止サインを写真で示し、触る、まねる、話し続ける場面で即時に止める練習をする。"
+ ],
+ [
+  47,
+  "他者理解・ソーシャルスキル",
+  "遊びに入る",
+  "遊びや活動に入りたい時、近くで様子を見てから一言確認することができる。",
+  "「見る・近付く・入ってよいか聞く」の三段階を絵で示し、休み時間前に目標を確認する。"
+ ],
+ [
+  48,
+  "他者理解・ソーシャルスキル",
+  "断られた時に別案へ移る",
+  "遊びや依頼を断られた時、相手を責めず別の活動や相手を一つ選ぶことができる。",
+  "断られる場面を事前に練習し、別案カードから選ぶ。断る側の事情も短く確認する。"
+ ],
+ [
+  49,
+  "トラブル解決・関係修復",
+  "事実と解釈を分ける",
+  "トラブルを振り返る際、見聞きした事実と自分の解釈を別々に説明することができる。",
+  "「見た・聞いた」「考えた」の二色カードを使い、一文ずつ分類する。録画や場面絵も必要に応じて用いる。"
+ ],
+ [
+  50,
+  "トラブル解決・関係修復",
+  "自分の気持ちを主語にする",
+  "相手を責める言い方を避け、「私は○○と感じた」と自分の気持ちを伝えることができる。",
+  "アイメッセージの文型を示し、身近な小さな行き違いから言い換える練習を行う。"
+ ],
+ [
+  51,
+  "トラブル解決・関係修復",
+  "折り合いをつける",
+  "意見が違う時、相手の案を聞き、自分の案と合わせた第三の方法を一つ考えることができる。",
+  "「相手の案・自分の案・一緒の案」の三欄シートを使い、簡単な選択活動で練習する。"
+ ],
+ [
+  52,
+  "トラブル解決・関係修復",
+  "具体的に謝る",
+  "自分の行動で相手が困った時、行動内容を含む短い謝罪を伝えることができる。",
+  "「何をした・どうなった・ごめん」の順をカードで示し、形式だけで終わらず修復行動も選ぶ。"
+ ],
+ [
+  53,
+  "トラブル解決・関係修復",
+  "謝罪を受け止める",
+  "相手から謝罪された時、すぐに責め続けず、返事をして話合いを終えることができる。",
+  "「分かった」「まだ少し嫌だが終わりにする」等の受け止め方を示し、感情が残る場合の休憩も認める。"
+ ],
+ [
+  54,
+  "トラブル解決・関係修復",
+  "仲介を依頼する",
+  "当事者だけで解決が難しい時、教師や別の大人に仲介を依頼することができる。",
+  "仲介を求める言葉と伝える順序を練習し、誰に頼めるかを校内地図で確認する。"
+ ],
+ [
+  55,
+  "トラブル解決・関係修復",
+  "やり返さない",
+  "嫌なことをされた時、やり返さずに距離を取り、事実を大人へ伝えることができる。",
+  "「やり返すと問題が増える」ことを連続絵で確認し、安全な距離の取り方と報告方法を練習する。"
+ ],
+ [
+  56,
+  "トラブル解決・関係修復",
+  "次の約束を決める",
+  "トラブル後、同じことを減らすために自分が行う約束を一つ具体的に決めることができる。",
+  "「次は何をするか」を行動で表す選択肢から選び、次の実践場面と確認時刻を決める。"
+ ],
+ [
+  57,
+  "集団参加・ルール・切替え",
+  "活動の流れに沿う",
+  "活動の流れと終わりを確認し、決めた時間まで小集団活動に参加することができる。",
+  "活動を三～五項目の予定表にし、終了した項目を本人が消す。途中休憩の位置もあらかじめ示す。"
+ ],
+ [
+  58,
+  "集団参加・ルール・切替え",
+  "全体指示から始める",
+  "全体指示の後、自分が最初に行うことを確認し、個別の声掛けを待たずに始めることができる。",
+  "指示を一文ずつ示し、最初の行動を復唱または指差しで確認する。必要に応じて短いメモを渡す。"
+ ],
+ [
+  59,
+  "集団参加・ルール・切替え",
+  "順番を待つ",
+  "自分の順番になるまで決めた場所で待ち、合図後に活動を始めることができる。",
+  "順番カードと待ち時間タイマーを使い、待つ間の手元活動を用意する。短い時間から練習する。"
+ ],
+ [
+  60,
+  "集団参加・ルール・切替え",
+  "役割を最後まで行う",
+  "小集団活動で、自分の役割と終了条件を確認し、役割を最後まで行うことができる。",
+  "役割を一つに絞り、写真付き手順と「ここまで」の印を示す。終了後は本人と成果を確認する。"
+ ],
+ [
+  61,
+  "集団参加・ルール・切替え",
+  "発言ルールを守る",
+  "発言したい時に挙手し、指名または決めた合図を待ってから話すことができる。",
+  "挙手、待つ、話すの順を掲示し、待てた行動を具体的に評価する。必要に応じてメモ欄を用意する。"
+ ],
+ [
+  62,
+  "集団参加・ルール・切替え",
+  "共通ルールで遊ぶ",
+  "自分の都合でルールを変えず、全員で確認したルールに沿って遊ぶことができる。",
+  "開始前にルールを三点以内で確認し、変更したい時は相談して決める手順を練習する。"
+ ],
+ [
+  63,
+  "集団参加・ルール・切替え",
+  "終了合図で片付ける",
+  "終了の予告と合図を受け、使用物を片付けて次の場所へ移動することができる。",
+  "5分前と1分前の予告、片付ける物の写真、最後にできる一つを示す。片付け後の予定も明確にする。"
+ ],
+ [
+  64,
+  "集団参加・ルール・切替え",
+  "グループ変更を受け入れる",
+  "予定した相手やグループが変わった時、新しい組合せを確認して活動を始めることができる。",
+  "変更理由を短く説明し、変わらない役割や活動を示す。必要に応じて最初の一回を教師と行う。"
+ ],
+ [
+  65,
+  "注意集中・衝動性",
+  "二分以内に開始する",
+  "開始の合図から2分以内に、最初の課題へ取り組み始めることができる。",
+  "机上の刺激を減らし、最初に行う課題だけを置く。開始時刻と開始できた時刻を本人と記録する。"
+ ],
+ [
+  66,
+  "注意集中・衝動性",
+  "十分間集中する",
+  "タイマーを使い、10分間一つの課題に取り組み、終了後に短い休憩を取ることができる。",
+  "課題量を10分で終えられる範囲に調整し、休憩内容と再開時刻を事前に決める。"
+ ],
+ [
+  67,
+  "注意集中・衝動性",
+  "手遊びの代替を使う",
+  "授業を妨げる手遊びが増えた時、決めた小さな感覚道具や手の運動へ切り替えることができる。",
+  "使用できる道具、時間、場所を本人と決め、授業内容を聞けているか短く確認する。"
+ ],
+ [
+  68,
+  "注意集中・衝動性",
+  "思い付いた発言を止める",
+  "話したいことを思い付いた時、すぐに発言せずメモして発言機会まで待つことができる。",
+  "小さなメモ欄と「後で話す」印を用意し、待てた時は内容にもきちんと応答する。"
+ ],
+ [
+  69,
+  "注意集中・衝動性",
+  "周囲の刺激から戻る",
+  "音や動きに注意がそれた後、教師の短い合図で課題へ視線と手を戻すことができる。",
+  "共通の合図を一つ決め、注意が戻った直後に次の一行や一問を示す。合図の回数を記録する。"
+ ],
+ [
+  70,
+  "注意集中・衝動性",
+  "集中状態を自己確認する",
+  "活動の途中で「できている・それている」を二段階から選び、必要な行動を決めることができる。",
+  "5分ごとに自己確認カードを示し、教師の観察と比較する。ずれは責めずに次の行動を選ぶ。"
+ ],
+ [
+  71,
+  "注意集中・衝動性",
+  "活動と休憩を交互に行う",
+  "決めた作業時間と休憩時間を守り、二回以上のサイクルを行うことができる。",
+  "作業8分、休憩2分等の短いサイクルを視覚化し、休憩終了後の最初の行動を決めておく。"
+ ],
+ [
+  72,
+  "注意集中・衝動性",
+  "中断後に再開する",
+  "来客や放送等で活動が中断した後、再開位置を確認して課題へ戻ることができる。",
+  "中断時に付箋やクリップで位置を示し、再開後に「どこから」を本人が確認する。"
+ ],
+ [
+  73,
+  "実行機能・計画・時間管理",
+  "課題を小分けにする",
+  "長い課題を三つ程度のまとまりに分け、一つずつ終わらせることができる。",
+  "教師と課題を区切り、終了ごとにチェックする。慣れた課題では本人が区切る位置を選ぶ。"
+ ],
+ [
+  74,
+  "実行機能・計画・時間管理",
+  "取り組む順序を決める",
+  "複数の課題から、締切や難しさを考えて取り組む順序を決めることができる。",
+  "「先に必要・短く終わる・後でもよい」の三分類を使い、二～三課題から順序を選ぶ。"
+ ],
+ [
+  75,
+  "実行機能・計画・時間管理",
+  "所要時間を見積もる",
+  "身近な課題にかかる時間を予想し、終了後に実際の時間と比べることができる。",
+  "タイマーで実測し、予想と結果を記録する。差が大きい場合は作業工程を一緒に確認する。"
+ ],
+ [
+  76,
+  "実行機能・計画・時間管理",
+  "完了を確認する",
+  "課題終了後、提出前に「名前・空欄・指示」の三項目を自分で確認することができる。",
+  "三項目だけの見直しカードを机上に置き、確認後に本人が印を付ける。"
+ ],
+ [
+  77,
+  "実行機能・計画・時間管理",
+  "必要物を準備する",
+  "時間割や持ち物表を見て、授業に必要な用具を自分でそろえることができる。",
+  "写真付きリストを机やロッカーに掲示し、準備後に本人がチェックする。変更時は追加物を色で示す。"
+ ],
+ [
+  78,
+  "実行機能・計画・時間管理",
+  "提出まで行う",
+  "課題を終えた後、決めた場所へ提出し、必要な報告を行うことができる。",
+  "「終える・見直す・提出・報告」の四段階を提示し、提出場所を固定する。"
+ ],
+ [
+  79,
+  "実行機能・計画・時間管理",
+  "宿題を記録する",
+  "宿題の内容、期限、必要物を連絡帳または端末に記録し、教師と確認することができる。",
+  "三項目の入力欄を固定し、板書のどこを見るかを印で示す。最初は教師と照合する。"
+ ],
+ [
+  80,
+  "実行機能・計画・時間管理",
+  "遅れた計画を修正する",
+  "予定より作業が遅れた時、残りの課題から優先するものを選び、計画を修正することができる。",
+  "残り時間と課題量を見える化し、「続ける・減らす・後にする」の選択肢を示す。"
+ ],
+ [
+  81,
+  "整理整頓・生活行動",
+  "机とロッカーを整える",
+  "写真の見本を見ながら、机やロッカーの物を決めた位置に戻すことができる。",
+  "収納場所に写真とラベルを付け、週一回は教師と整理する。終了状態を本人が写真で確認する。"
+ ],
+ [
+  82,
+  "整理整頓・生活行動",
+  "持ち物の紛失を減らす",
+  "使用後の物を決めた収納場所へ戻し、下校前に不足がないか確認することができる。",
+  "持ち物ごとに定位置を決め、下校前チェック表を使用する。紛失時は行動の順を一緒に振り返る。"
+ ],
+ [
+  83,
+  "整理整頓・生活行動",
+  "片付けを完了する",
+  "活動後、使った物を種類ごとに戻し、机上を空にして終了することができる。",
+  "片付ける順を三段階で写真表示し、一段階ごとに確認する。作業量が多い時は分担を明確にする。"
+ ],
+ [
+  84,
+  "整理整頓・生活行動",
+  "衣服を調整する",
+  "気温や活動内容に応じて、上着を着る、脱ぐ等の調整を自分で選ぶことができる。",
+  "気温表示と服装例を対応させ、活動前後に身体の感覚を確認する。選択後の変化も振り返る。"
+ ],
+ [
+  85,
+  "整理整頓・生活行動",
+  "清潔の手順を行う",
+  "手洗いや身だしなみを、写真付きの手順に沿って行うことができる。",
+  "工程を四つ以内に絞り、洗面所に写真を掲示する。終わりの状態も具体的に示す。"
+ ],
+ [
+  86,
+  "整理整頓・生活行動",
+  "給食の流れに参加する",
+  "給食準備から片付けまで、自分の役割と手順を確認して参加することができる。",
+  "配膳、食事、片付けの流れを写真で示し、感覚的に苦手な物は量や置き方を調整する。"
+ ],
+ [
+  87,
+  "整理整頓・生活行動",
+  "トイレを申し出る",
+  "必要を感じた時、我慢し過ぎずに決めた合図でトイレへ行くことを伝えられる。",
+  "言葉とカードの両方を用意し、授業を中断する手順と戻り方を確認する。"
+ ],
+ [
+  88,
+  "整理整頓・生活行動",
+  "安全に教室移動する",
+  "移動教室の際、持ち物と経路を確認し、決めた時刻までに安全に移動することができる。",
+  "校内地図、持ち物写真、出発時刻を示し、最初は教師と歩いて危険箇所を確認する。"
+ ],
+ [
+  89,
+  "感覚・身体の調整",
+  "音への対処を選ぶ",
+  "大きな音や多くの音がある時、自分に合う対処方法を選んで教師に伝えることができる。",
+  "イヤーマフ、離れた席、短い退出等を選択肢とし、使う条件と戻る方法を本人と決める。"
+ ],
+ [
+  90,
+  "感覚・身体の調整",
+  "光や視覚刺激を調整する",
+  "まぶしさや掲示物が気になる時、席や視線を調整して活動を続けることができる。",
+  "カーテン、遮光帽、衝立、座席変更等を試し、本人が負担の少ない方法を選ぶ。"
+ ],
+ [
+  91,
+  "感覚・身体の調整",
+  "触覚の苦手さを伝える",
+  "触られることや素材が苦手な時、「触らないで」「別の物にしたい」と伝えることができる。",
+  "苦手な触感を事前に確認し、代替素材や道具を用意する。断り方もロールプレイする。"
+ ],
+ [
+  92,
+  "感覚・身体の調整",
+  "運動休憩を使う",
+  "落ち着かず身体を動かしたい時、決めた運動休憩を短時間行い、活動へ戻ることができる。",
+  "壁押し、ストレッチ、荷物運び等から選び、時間と場所を決める。終了後の最初の課題も示す。"
+ ],
+ [
+  93,
+  "感覚・身体の調整",
+  "呼吸で身体を緩める",
+  "緊張や怒りを感じた時、教師と一緒にゆっくりした呼吸を三回行うことができる。",
+  "息を吐く時間を長くする簡単な呼吸を、落ち着いた時に練習する。視覚的な呼吸カードを用いる。"
+ ],
+ [
+  94,
+  "感覚・身体の調整",
+  "姿勢を整える",
+  "学習中、足、背中、教材の位置を確認し、自分に合う姿勢へ整えることができる。",
+  "椅子や机の高さ、足台、クッションを調整し、姿勢の確認点を二つに絞って示す。"
+ ],
+ [
+  95,
+  "感覚・身体の調整",
+  "疲労の兆候に気付く",
+  "疲れが強くなる前に、あくび、肩の力、集中低下等の兆候を一つ捉えることができる。",
+  "活動前後に身体チェックを行い、疲労尺度と実際の行動を対応させる。"
+ ],
+ [
+  96,
+  "感覚・身体の調整",
+  "感覚道具を適切に使う",
+  "感覚調整の道具を、決めた時間、場所、目的に沿って使用することができる。",
+  "使用ルールを三点以内で示し、使用前後に学習への効果を本人と確認する。"
+ ],
+ [
+  97,
+  "学習参加・失敗への対応",
+  "難しい課題を始める",
+  "苦手な課題でも、選んだ一問または一工程から取り組み始めることができる。",
+  "易しい部分、手本付き、教師と一緒の三つから開始方法を選ばせ、終了条件を明確にする。"
+ ],
+ [
+  98,
+  "学習参加・失敗への対応",
+  "間違いを学習情報と捉える",
+  "間違いがあっても自分を否定する言葉を減らし、直せる箇所を一つ選ぶことができる。",
+  "正誤より「どこまで分かったか」に注目し、誤りを手掛かりにする振り返りを行う。"
+ ],
+ [
+  99,
+  "学習参加・失敗への対応",
+  "修正して完成させる",
+  "誤りを一か所修正し、課題を完成させて提出することができる。",
+  "修正箇所に印を付け、必要なら見本を近くに置く。修正後の完成状態を具体的に認める。"
+ ],
+ [
+  100,
+  "学習参加・失敗への対応",
+  "課題の難易度を選ぶ",
+  "同じねらいの課題から、自分が少し頑張ればできる難易度を選ぶことができる。",
+  "三段階の課題を内容が分かる形で示し、選択理由と終了後の達成感を確認する。"
+ ],
+ [
+  101,
+  "学習参加・失敗への対応",
+  "ヒントを求める",
+  "答えを直接聞く前に、「最初のヒントをください」と段階的な支援を求めることができる。",
+  "ヒントを三段階に分け、本人が必要な段階を選ぶ。ヒント後は自分で解く時間を確保する。"
+ ],
+ [
+  102,
+  "学習参加・失敗への対応",
+  "ICTを学習手段として使う",
+  "読み書きの負担が大きい時、音声入力や読み上げ等を目的に応じて選ぶことができる。",
+  "複数の支援機能を試し、何を補うために使うかを本人と確認する。使用後は内容理解を確かめる。"
+ ],
+ [
+  103,
+  "学習参加・失敗への対応",
+  "板書を必要量写す",
+  "板書の中から必要な部分を確認し、量を調整してノートへ書くことができる。",
+  "書く箇所に印を付け、手元見本や写真を用意する。要点のみ書くことも正当な方法として認める。"
+ ],
+ [
+  104,
+  "学習参加・失敗への対応",
+  "調整した量を完了する",
+  "本人に合う量へ調整した課題を、途中で投げ出さず最後まで終えることができる。",
+  "作業量を実態に合わせ、終わりを見える形にする。達成後に余力があれば追加を本人が選ぶ。"
+ ],
+ [
+  105,
+  "自己理解・自己肯定感",
+  "得意なことを挙げる",
+  "自分の得意なことや努力していることを二つ以上、具体的な行動として挙げることができる。",
+  "作品、写真、活動記録を見ながら、結果だけでなく工夫や続けた行動にも注目して整理する。"
+ ],
+ [
+  106,
+  "自己理解・自己肯定感",
+  "困りやすい場面を知る",
+  "自分が困りやすい場面と、その時に起こりやすい反応を一つ説明することができる。",
+  "「場面・身体・気持ち・行動」のシートを使い、責めずに傾向を整理する。"
+ ],
+ [
+  107,
+  "自己理解・自己肯定感",
+  "役立つ配慮を選ぶ",
+  "自分に役立つ支援道具や環境調整を二つ挙げ、場面に応じて選ぶことができる。",
+  "タイマー、手順表、イヤーマフ等を試し、効果を三段階で本人が評価する。"
+ ],
+ [
+  108,
+  "自己理解・自己肯定感",
+  "自分を助ける言葉を使う",
+  "失敗や不安の時、「一つずつでよい」「助けを求めてよい」等の言葉を自分に向けて使うことができる。",
+  "本人が納得する短い言葉を選び、カードや端末に記録する。落ち着いた時に声に出して練習する。"
+ ],
+ [
+  109,
+  "自己理解・自己肯定感",
+  "努力と結果を分けて振り返る",
+  "結果だけでなく、自分が行った工夫や努力を一つ具体的に振り返ることができる。",
+  "「結果・工夫・次」の三欄を使い、成功と失敗の両方で同じ観点から振り返る。"
+ ],
+ [
+  110,
+  "自己理解・自己肯定感",
+  "自分で目標を決める",
+  "提示された選択肢から、その日の自分の目標を一つ選び、活動後に振り返ることができる。",
+  "達成可能な行動目標を三つ以内で示し、できた証拠となる行動を事前に確認する。"
+ ],
+ [
+  111,
+  "自己理解・自己肯定感",
+  "成長を比較する",
+  "以前の自分と現在の自分を比べ、できるようになったことを一つ説明することができる。",
+  "過去の記録や動画と現在を比較し、他児との比較ではなく個人内の変化に注目させる。"
+ ],
+ [
+  112,
+  "自己理解・自己肯定感",
+  "必要な配慮を説明する",
+  "自分が学びやすくなる配慮を、理由とともに教師へ説明することができる。",
+  "「苦手なこと・できること・助かる方法」の三項目を本人の言葉でまとめ、必要ならカード化する。"
+ ],
+ [
+  113,
+  "登校・在籍学級参加・移行",
+  "朝のチェックインを行う",
+  "登校後、決めた場所で体調と予定を確認し、その日の参加方法を選ぶことができる。",
+  "体調尺度、予定表、参加選択肢を一枚にまとめ、対応する教員と短時間で確認する。"
+ ],
+ [
+  114,
+  "登校・在籍学級参加・移行",
+  "短時間参加を積み重ねる",
+  "在籍学級の活動に、本人と決めた時間だけ参加し、終了後に戻ることができる。",
+  "参加する教科、座席、時間、退出方法を事前に決め、終了後は負担と成功を短く振り返る。"
+ ],
+ [
+  115,
+  "登校・在籍学級参加・移行",
+  "教室間を自分で移動する",
+  "特別支援教室と在籍学級の間を、予定表に沿って自分で移動することができる。",
+  "移動時刻、持ち物、到着後の行動をカードにし、最初は教師が途中まで同行する。"
+ ],
+ [
+  116,
+  "登校・在籍学級参加・移行",
+  "参加教科を広げる",
+  "安心して参加できる教科を基点に、別の教科へ参加場面を一つ広げることができる。",
+  "本人の負担と得意さを確認し、似た構造の授業を選ぶ。座席や課題量も同様に調整する。"
+ ],
+ [
+  117,
+  "登校・在籍学級参加・移行",
+  "欠席後に再参加する",
+  "欠席や早退の後、変更点を確認し、できる活動から学校生活へ再参加することができる。",
+  "欠席中の出来事を要点だけ示し、追い付く課題を絞る。最初に参加する活動を本人と選ぶ。"
+ ],
+ [
+  118,
+  "登校・在籍学級参加・移行",
+  "遅刻時に連絡する",
+  "登校が遅れた時、学校到着後に決めた大人へ連絡し、次の行動を確認することができる。",
+  "連絡先、伝える内容、待つ場所をカードにし、電話や対面で練習する。"
+ ],
+ [
+  119,
+  "登校・在籍学級参加・移行",
+  "行事参加を事前に選ぶ",
+  "学校行事の中で参加する場面、見学する場面、休憩する場面を事前に選ぶことができる。",
+  "行事を時間ごとに分け、写真と負担尺度を使って参加計画を作る。当日の変更方法も決める。"
+ ],
+ [
+  120,
+  "登校・在籍学級参加・移行",
+  "家庭と同じ朝手順を使う",
+  "家庭と学校で共通の朝の手順を確認し、登校準備から教室参加までの流れを進めることができる。",
+  "家庭と相談して手順を四項目以内にそろえ、同じ言葉と記号を使う。できた項目を本人が確認する。"
+ ],
+ [
+  121,
+  "柔軟性・般化・自発性",
+  "別の方法を選ぶ",
+  "いつもの方法が使えない時、提示された別の方法から一つ選んで活動を続けることができる。",
+  "同じ目的に至る複数の方法を普段から経験し、変更時は目的が変わらないことを示す。"
+ ],
+ [
+  122,
+  "柔軟性・般化・自発性",
+  "友達の案を取り入れる",
+  "共同活動で、友達の案から一つを選び、自分の活動に取り入れることができる。",
+  "案をカードにして見えるようにし、採用する部分を小さく限定する。取り入れた結果を一緒に確認する。"
+ ],
+ [
+  123,
+  "柔軟性・般化・自発性",
+  "通級で学んだ方法を学級で使う",
+  "特別支援教室で練習した方法を、在籍学級で週一回以上使用することができる。",
+  "使用する方法と場面を一つに絞り、在籍学級担任と合図や記録方法を共通化する。"
+ ],
+ [
+  124,
+  "柔軟性・般化・自発性",
+  "複数の大人に伝える",
+  "同じ援助要求や調整方法を、二人以上の教員に対して使用することができる。",
+  "関わる教員間で受け止め方を統一し、安心できる教員から少しずつ対象を広げる。"
+ ],
+ [
+  125,
+  "柔軟性・般化・自発性",
+  "休み時間で使う",
+  "学習した対人スキルを、教師が直接いない休み時間に一回以上使うことができる。",
+  "休み時間前に一つの行動目標を確認し、終了後に本人と友達の双方の様子から振り返る。"
+ ],
+ [
+  126,
+  "柔軟性・般化・自発性",
+  "家庭でも調整方法を使う",
+  "学校で練習した落ち着き方や手順を、家庭の一場面でも使用することができる。",
+  "家庭と本人が負担なく試せる場面を一つ選び、同じカードや言葉を用いる。結果は簡単に共有する。"
+ ],
+ [
+  127,
+  "柔軟性・般化・自発性",
+  "教師の合図なしで始める",
+  "慣れた場面で、教師の声掛けを待たずに必要なカードや手順を使い始めることができる。",
+  "声掛けを指差し、視線、環境提示の順に薄くし、本人が開始した時は自然に認める。"
+ ],
+ [
+  128,
+  "柔軟性・般化・自発性",
+  "自分で方法を選び直す",
+  "選んだ方法がうまくいかない時、結果を確認して別の方法へ選び直すことができる。",
+  "「試す・確かめる・変える」の三段階を示し、正解を急がず試行できる課題を用意する。"
+ ],
+ [
+  129,
+  "認知・情報処理",
+  "重要な情報を選ぶ",
+  "課題や板書を見る時、色、囲み、印を手掛かりに、取り組むために必要な情報を選ぶことができる。",
+  "同じ情報量の教材から始め、重要箇所だけを色や枠で示す。教師と選んだ理由を確認し、次第に印を減らして本人が線を引く活動へ移す。"
+ ],
+ [
+  130,
+  "認知・情報処理",
+  "口頭指示を復唱する",
+  "短い口頭指示を聞いた後、行うことを自分の言葉で言い直してから取り組むことができる。",
+  "一つの指示から始め、「何を・どこまで・終わったら」を確認する復唱カードを使う。言い直しが難しい時は、選択肢や絵による確認も認める。"
+ ],
+ [
+  131,
+  "認知・情報処理",
+  "複数の指示を外に出す",
+  "二つ以上の指示を受けた時、メモやチェック表に置き換え、順に実行することができる。",
+  "指示を一項目ずつ短く書けるチェック表を用意する。初めは教師が記入し、次に本人が番号や絵、短い語で記録する段階へ移す。"
+ ],
+ [
+  132,
+  "認知・情報処理",
+  "分かりやすい提示方法を選ぶ",
+  "説明が分かりにくい時、文字、図、実演、口頭説明から自分に合う提示方法を選ぶことができる。",
+  "同じ課題を複数の提示方法で試し、分かりやすさを本人と振り返る。「図で見せて」「やって見せて」等の要求カードも用意する。"
+ ],
+ [
+  133,
+  "認知・情報処理",
+  "作業していた場所へ戻る",
+  "読む場所や作業箇所を見失った時、行ガイドや印を使って元の場所を見つけ、再開することができる。",
+  "行ガイド、付箋、チェック欄、指差し等を試し、本人が使いやすい方法を選ぶ。中断前に再開位置へ印を付ける練習も行う。"
+ ],
+ [
+  134,
+  "認知・情報処理",
+  "情報を仲間分けする",
+  "複数の情報を共通点や違いに着目して分け、まとまりごとに整理することができる。",
+  "写真や語句カードを色分けした枠に分類し、分けた理由を短く確認する。学習内容では付箋や表を用い、分類の観点を見える形にする。"
+ ],
+ [
+  135,
+  "認知・情報処理",
+  "順序と因果を整理する",
+  "出来事や説明を「前・途中・後」「原因・結果」に分けて、順序立てて整理することができる。",
+  "場面カード、矢印、時間軸を使い、出来事を並べ替える。日常のトラブルや学習内容を短い文に分け、順序と因果を別々に確認する。"
+ ],
+ [
+  136,
+  "認知・情報処理",
+  "考える時間を確保する",
+  "すぐに答えにくい時、「少し待ってください」等と伝え、必要な時間を使って考えてから答えることができる。",
+  "待ってもらう言葉と時間カードを用意し、5秒、10秒と段階的に考える時間を設定する。速さではなく、確認して答えた過程を評価する。"
+ ],
+ [
+  137,
+  "言語理解・推論",
+  "曖昧な言葉を確かめる",
+  "「ちゃんと」「適当に」等の意味が分かりにくい言葉を聞いた時、具体的な内容を質問することができる。",
+  "学校で使われやすい曖昧語を集め、「どこまでですか」「例えば何ですか」と確認する定型句をロールプレイで練習する。"
+ ],
+ [
+  138,
+  "言語理解・推論",
+  "指示を自分の言葉に直す",
+  "説明を聞いた後、「まず何をするか」を短い言葉や絵に置き換えて確認することができる。",
+  "長い説明を一文ずつ区切り、本人が短い語、絵、番号で表す。教師は正誤だけでなく、重要な情報が残っているかを一緒に確認する。"
+ ],
+ [
+  139,
+  "言語理解・推論",
+  "話の要点をつかむ",
+  "短い説明や話を聞き、「一番大事なこと」を一つ選んで伝えることができる。",
+  "結論、理由、例を色分けしたカードで示し、話の中心を選ぶ練習を行う。初めは二択にし、次第に本人が短くまとめる。"
+ ],
+ [
+  140,
+  "言語理解・推論",
+  "全体と部分を分ける",
+  "文章、図、活動について、全体の目的と一つ一つの部分を分けて捉えることができる。",
+  "完成例や全体図を先に示し、部分カードを対応させる。課題の目的と各手順を別色で示し、「何のためか」を確認する。"
+ ],
+ [
+  141,
+  "言語理解・推論",
+  "理由と結果を結び付ける",
+  "文章や出来事から、なぜそうなったかと、その後どうなったかを分けて説明することができる。",
+  "「理由」「行動」「結果」の三枠シートを使い、短文や学校場面を整理する。推測と実際に書かれていることも色分けする。"
+ ],
+ [
+  142,
+  "言語理解・推論",
+  "書かれていない情報を推測する",
+  "文章や場面の手掛かりから、直接示されていない内容を考え、根拠とともに伝えることができる。",
+  "絵や短文から分かる事実に印を付け、「分かること」と「考えたこと」を二列に分ける。答えが一つでない課題も扱う。"
+ ],
+ [
+  143,
+  "言語理解・推論",
+  "未知の言葉を文脈から考える",
+  "分からない語句が出た時、前後の言葉や図を手掛かりに意味を考え、必要に応じて確認することができる。",
+  "未知語を含む短文を用い、前後、挿絵、漢字の一部等の手掛かりを順に確認する。判断できない時は辞書や質問へ切り替える。"
+ ],
+ [
+  144,
+  "言語理解・推論",
+  "分かるように順序立てて話す",
+  "出来事や困り事を、相手に必要な情報を選び、順序立てて説明することができる。",
+  "「いつ・どこで・誰が・何を・どうした」のカードを必要に応じて選ぶ。全てを言わせず、目的に合う情報を選ぶ練習を行う。"
+ ],
+ [
+  145,
+  "学習へのアクセス・代替手段",
+  "読みやすい方法を選ぶ",
+  "文章を読む時、行ガイド、分かち書き、拡大、読み上げ等から、自分に合う方法を選んで使うことができる。",
+  "同じ文章を複数の形式で試し、読みやすさと理解度を本人と比較する。選んだ方法を通常の学級でも使えるよう担任と共有する。"
+ ],
+ [
+  146,
+  "学習へのアクセス・代替手段",
+  "書きやすい方法を選ぶ",
+  "考えを書く時、構成メモ、選択肢、キーボード、音声入力等から、内容を表しやすい方法を選ぶことができる。",
+  "手書き量だけで評価せず、複数の表出方法で同じ課題を行う。本人が内容の表しやすさと負担を振り返り、使用条件を決める。"
+ ],
+ [
+  147,
+  "学習へのアクセス・代替手段",
+  "板書の取り方を調整する",
+  "板書を写す時、写す範囲、写真、穴埋め資料等から必要な方法を選び、学習内容を手元に残すことができる。",
+  "全てを書き写すことを目的にせず、要点の記入、写真、印刷資料を比較する。担任と使用場面や提出方法をあらかじめ確認する。"
+ ],
+ [
+  148,
+  "学習へのアクセス・代替手段",
+  "問題を図や表に置き換える",
+  "文章題や複雑な課題について、数直線、図、表等に置き換え、関係を整理して取り組むことができる。",
+  "問題文の数、単位、関係語に印を付け、適した図を選ぶ。教師が図を完成させず、本人が不足部分を補う段階を設ける。"
+ ],
+ [
+  149,
+  "学習へのアクセス・代替手段",
+  "テストの進め方を使う",
+  "テストで、問題を読む、印を付ける、飛ばして戻る、見直す等の手順を使って取り組むことができる。",
+  "短い模擬課題で、自分に合う順番と時間配分を試す。手順カードや小さなチェック欄を用い、得点だけでなく方法の使用を評価する。"
+ ],
+ [
+  150,
+  "学習へのアクセス・代替手段",
+  "課題を小さく分ける",
+  "量の多い課題を、取り組む順番や区切りに分け、一区切りずつ進めることができる。",
+  "課題全体を見せた上で、付箋や枠で小さな単位に分ける。本人が区切りを選び、終了ごとに印を付けて休憩の要否を確認する。"
+ ],
+ [
+  151,
+  "学習へのアクセス・代替手段",
+  "補助用具の必要性を説明する",
+  "ICTや補助用具を使う時、自分の困り方と、用具によってできることを教師に伝えることができる。",
+  "「困る場面・使う物・できること」の三欄で説明を準備する。実際の学習で試し、使用条件を本人、担任、保護者で共有する。"
+ ],
+ [
+  152,
+  "学習へのアクセス・代替手段",
+  "使える方法を学級へ広げる",
+  "特別支援教室で有効だった学習方法を選び、在籍学級の課題でも使って振り返ることができる。",
+  "方法、使用場面、結果を記録するミニシートを作り、担任と一つの教科から試す。本人の負担と周囲の環境も確認して調整する。"
+ ],
+ [
+  153,
+  "選択性かん黙・安心できる参加",
+  "声以外の方法で応答する",
+  "声が出しにくい場面で、指差し、カード、筆談、端末等を使い、質問に応答することができる。",
+  "発声を求めず、複数の応答方法を常に選べるようにする。応答内容を肯定的に受け止め、方法より意思が伝わったことを評価する。"
+ ],
+ [
+  154,
+  "選択性かん黙・安心できる参加",
+  "伝え方を自分で選ぶ",
+  "相手や場面に応じて、発声、うなずき、指差し、筆談等から、安心して使える伝え方を選ぶことができる。",
+  "方法カードを机上に置き、活動前に本人が使用方法を選ぶ。途中で変更してもよいことを伝え、選択を教師間で共有する。"
+ ],
+ [
+  155,
+  "選択性かん黙・安心できる参加",
+  "安心できる相手に伝える",
+  "安心できる教師や友達に、短い内容から自分の希望や困り事を伝えることができる。",
+  "本人が安心度を示す相手マップを作り、伝えやすい一人から始める。発声の有無ではなく、伝えられた内容と安心度を振り返る。"
+ ],
+ [
+  156,
+  "選択性かん黙・安心できる参加",
+  "話さなくても活動に参加する",
+  "発声を求められない役割や方法を選び、小集団や学級の活動に決めた時間参加することができる。",
+  "記録、配付、選択カード提示等の役割を用意し、見学も参加の一段階と捉える。発声を参加の条件にせず、終了方法も確認する。"
+ ],
+ [
+  157,
+  "選択性かん黙・安心できる参加",
+  "固まる前の状態を合図する",
+  "声が出にくくなる、身体が固まる等の変化に気付き、カードや合図で周囲に知らせることができる。",
+  "身体の変化と不安の強さを一緒に整理し、休憩、待つ、質問を変える等の合図カードを決める。合図後は直ちに対応する。"
+ ],
+ [
+  158,
+  "選択性かん黙・安心できる参加",
+  "伝えられる相手を段階的に広げる",
+  "本人が同意した範囲で、安心して意思を伝えられる相手や場面を一段階広げることができる。",
+  "安心できる相手と一緒に新しい相手へ伝えるなど、段階表を本人と作る。進める、戻る、保留する判断を本人に保障する。"
+ ],
+ [
+  159,
+  "選択性かん黙・安心できる参加",
+  "小集団で役割を選ぶ",
+  "小集団活動で、発表以外も含む複数の役割から、自分が取り組める役割を選んで参加することができる。",
+  "司会、記録、カード提示、道具準備等を見える形で示す。途中交代や共同担当も認め、役割の遂行と安心度を振り返る。"
+ ],
+ [
+  160,
+  "選択性かん黙・安心できる参加",
+  "必要な配慮を伝える",
+  "突然の指名を避ける、事前に質問を知る等、自分が参加しやすくなる配慮を教師に伝えることができる。",
+  "参加しやすい条件を本人と整理し、短い配慮カードにする。担任や専科教員と共有し、定期的に本人の希望を確認して更新する。"
+ ],
+ [
+  161,
+  "視覚運動・微細運動",
+  "作業しやすい姿勢をつくる",
+  "書く、切る等の作業前に、椅子、足台、用紙の位置を調整し、取り組みやすい姿勢をつくることができる。",
+  "足、腰、肘、用紙の位置を写真で示し、本人が一項目ずつ確認する。姿勢の形だけでなく、疲れやすさと作業のしやすさを比べる。"
+ ],
+ [
+  162,
+  "視覚運動・微細運動",
+  "目と手の動きを合わせる",
+  "見本や線を見ながら、指差し、線結び、写し取り等の活動で目と手の動きを合わせることができる。",
+  "大きな動きから始め、点、線、図形へ段階化する。速さや形の正確さだけでなく、見る位置と手元を確認する方法を教える。"
+ ],
+ [
+  163,
+  "視覚運動・微細運動",
+  "視線を行に沿って動かす",
+  "文章や表を見る時、指、定規、行ガイド等を使い、見る位置を一行ずつ移動することができる。",
+  "短い行から始め、行間と文字量を調整する。本人が使いやすい補助具を選び、読み終えた行へ印を付ける方法も試す。"
+ ],
+ [
+  164,
+  "視覚運動・微細運動",
+  "文字や図を枠内に配置する",
+  "マス、罫線、見本等を手掛かりに、文字や図の大きさと位置を調整して書くことができる。",
+  "開始位置、文字の中心、余白を色や点で示し、枠の大きさを段階的に変える。内容と書字配置を分けて評価する。"
+ ],
+ [
+  165,
+  "視覚運動・微細運動",
+  "力加減と疲れを調整する",
+  "書字や道具操作の際、力が入り過ぎる、疲れる等の状態に気付き、持ち方や休憩を調整することができる。",
+  "筆圧の見本、柔らかい用具、短い作業時間を試し、疲労度を数値で確認する。必要に応じて代替手段へ切り替える。"
+ ],
+ [
+  166,
+  "視覚運動・微細運動",
+  "学習用具を扱いやすくする",
+  "定規、コンパス、はさみ等を使う時、滑り止めや補助具を選び、安全に操作することができる。",
+  "道具を固定する位置と手順を写真で示し、複数の補助具を試す。完成度だけでなく、安全性と本人の負担を確認する。"
+ ],
+ [
+  167,
+  "視覚運動・微細運動",
+  "端末を正確に操作する",
+  "キーボード、タッチ画面、マウス等について、自分が扱いやすい設定や方法を使って操作することができる。",
+  "文字サイズ、キー入力、タッチペン等を比較し、誤操作の原因を確認する。よく使う操作は手順カードにして端末ケースへ入れる。"
+ ],
+ [
+  168,
+  "視覚運動・微細運動",
+  "必要な用具や調整を求める",
+  "書字や道具操作が難しい時、必要な補助具、量の調整、代替方法を教師に求めることができる。",
+  "困る動作と有効な用具を写真付きカードにまとめる。実際の授業で申し出る練習をし、教師からの提案を選ぶ方法も扱う。"
+ ]
+];
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), all=s=>Array.from(document.querySelectorAll(s));
+const icons={book:"M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21",page:"M5 3H15L20 8V21H5ZM14 3V9H20M9 13H16M9 17H14",copy:"M9 8H20V21H9ZM15 5V3H4V16H6",pen:"M4 16L17 3L21 7L8 20L3 21ZM14 6L18 10M14 20H21",print:"M6 8V3H18V8M6 17H3V9H21V17H18M6 14H18V21H6ZM17 11.5H18",lock:"M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 14V17",plus:"M5 12H19M12 5V19",write:"M4 12H20M14 6L20 12L14 18",tick:"M4 12L10 18L20 6"};
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'}
+all('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
+all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+for(let i=1;i<=9;i++)$('grade').add(new Option((i>6?'中学'+(i-6):'小学'+i)+'年',i));
+const fields=['goal','one','group','activities'], outs=fields.flatMap(k=>[k+0,k+1]),extra=all('#extra input').map(e=>e.id);
+const domains=['社会性','援助要請','自己理解','感情調整','見通し・計画','自己調整','意思表出','社会性','社会性','社会性','社会性','社会性','学習参加','行動調整','行動調整','見通し・計画','生活管理','生活管理','感覚・身体','学習参加','自己理解','学校参加','言語理解','言語表現','読み書き','読み書き','数・推論','意思表出','感覚・身体'];
+// 分類は指導で育てる力に付ける。領域が異なっても練習する動作が近い組は選択から外す。
+const overlaps=[[0,23],[1,5,6,27],[1,11],[2,5,6,27],[2,3],[3,5,18],[3,13],[3,19],[4,13],[5,21],[5,28],[6,10],[7,23],[8,2],[9,21],[9,27],[12,13,15,22],[12,14],[12,16],[13,17],[14,15],[14,19],[15,16],[15,17],[18,21],[19,20],[20,24,25,28],[20,18],[22,23],[22,24,26],[25,28]];
+const pairOK=(i,j)=>Number.isInteger(i)&&Number.isInteger(j)&&profiles[i]&&profiles[j]&&domains[i]!==domains[j]&&!overlaps.some(group=>group.includes(i)&&group.includes(j));
+const reasons=(i,j)=>j==null||pairOK(i,j)?'':domains[i]===domains[j]?'同じ領域です':'練習する内容が近いテーマです';
+const blank=()=>[null,null], used=a=>a.filter(i=>i!=null), title=i=>domains[i]+'・'+profiles[i][0];
+let selected=blank(),pending=blank(),built=blank(),example=false,modified=false,edited=false,snapshot='',timer,mode='',active=0,untouchedSample=false;
+const editedFields=new Set();
+function say(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3400)}
+function size(t){t.style.height='auto';t.style.height=Math.max(t.scrollHeight+3,53)+'px'}
+function resize(){
+ for(let key of fields){
+ const pair=[0,1].map(i=>$(key+i));pair.forEach(size);
+ if(pair[0].offsetTop===pair[1].offsetTop){const h=Math.max(...pair.map(t=>t.offsetHeight));pair.forEach(t=>t.style.height=h+'px')}
+ }}
+window.addEventListener('resize',resize);
+function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[\s、。]/g,'')}
+function rank(){
+ const s=norm(val('state'));
+ return profiles.map((p,i)=>[i,[...p[2].split(' '),domains[i],p[0]].reduce((score,k)=>score+(s.includes(norm(k))?k.length*k.length:0),0)+(s.includes(norm(p[3]))?1000:0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])
+}
+function sig(){return JSON.stringify([val('grade'),val('state'),selected])}
+function isStale(){return !!snapshot&&sig()!==snapshot}
+function goalError(){
+ const clean=s=>norm(s).replace(/[\p{P}\p{S}]/gu,'').replace(/^(?:目標|指導目標)?[12一二]/,'');
+ const goals=[clean(val('goal0')),clean(val('goal1'))];
+ if(!goals.every(Boolean))return '目標１と目標２を両方記入してください。';
+ const grams=s=>new Set(Array.from(s.slice(1),(_,n)=>s.slice(n,n+2)));
+ const [a,b]=goals.map(grams);
+ const common=[...a].filter(key=>b.has(key)).length;
+ if(goals[0]===goals[1]||2*common/(a.size+b.size)>.83)return '指導目標の表現が重なっています。二つの主訴に沿って別の行動を設定してください。';
+ if(['goal0','goal1'].some(id=>/\n\s*(?:[（(]?[123１２３][）).．、]|[①②③・])/u.test(val(id))))return '各欄に目標を一つずつ記入してください。';
+ return '';
+}
+function refresh(){
+ $('count').textContent=val('state').length+'字';$('customLabel').hidden=val('kind')!=='その他・自由入力';
+ const chosen=used(selected),matches=rank();
+ $('qty').textContent='（'+chosen.length+' / 2）';
+ for(let n=0;n<2;n++){
+ const i=selected[n],b=$('slot'+n),j=built[n];
+ b.classList.toggle('empty',i==null);b.innerHTML='<b>'+(n?'② ':'① ')+(i==null?'主訴'+(n+1):domains[i])+'</b><span>'+(i==null?'テーマを選ぶ':profiles[i][0])+'</span>'+icon(i==null?'plus':'pen');
+ b.setAttribute('aria-label','主訴'+(n+1)+'　'+(i==null?'テーマを選ぶ':title(i)+'を変更'));
+ $('lane'+n).textContent=(n?'② ':'① ')+(j==null?'目標'+(n+1):domains[j]);
+ }
+ const options=matches.filter(i=>!chosen.length||pairOK(i,chosen[0]));
+ const grid=$('suggestions');grid.replaceChildren();
+ $('why').textContent=chosen.length===2?'二つの主訴に合っているか確かめてください。':options.length?'実態文の語句に近い候補です。該当するものを選びます。':chosen.length?'異なる視点の主訴を確認し、空欄から選んでください。':val('state')?'語句に合う候補がありません。一覧から選べます。':'実態を入力すると、語句に合う候補が表示されます。';
+ if(chosen.length<2)for(const i of options.slice(0,3)){
+ const b=document.createElement('button');b.innerHTML=icon('plus');b.append(title(i));b.onclick=()=>{const next=selected.slice();next[next.indexOf(null)]=i;choose(next)};grid.append(b)}
+ const error=goalError();
+ $('status').textContent=isStale()?'要更新':snapshot&&error?'要確認':edited?'編集中':snapshot?(example?'記入例':'提案済み'):'未作成';
+ $('stale').hidden=!isStale();$('stale').textContent='入力が変わりました。下書きを更新してからコピー・印刷してください。';
+ $('goalNotice').hidden=!error||(!edited&&!snapshot);$('goalNotice').textContent=error;
+ $('make').innerHTML=(snapshot?'下書きを更新':'二つの指導目標を作成')+icon('write');
+ $('notice').hidden=true;
+}
+function choose(next){
+ selected=next;untouchedSample=false;modified=true;refresh();reference();
+}
+function reference(){
+ const box=$('reference');box.replaceChildren();
+ if(!used(selected).length){box.textContent='テーマを選ぶと、関連する短期目標と手立てを参照できます。';return}
+ const s=document.createElement('select'),note=document.createElement('div');
+ s.setAttribute('aria-label','指導計画の文例');
+ selected.forEach((i,n)=>{if(i==null)return;let group=document.createElement('optgroup');group.label=(n?'② ':'① ')+title(i);for(const k of profiles[i][1].split(','))group.append(new Option('No.'+k+'　'+db[k-1][2],k));s.append(group)});
+ s.onchange=()=>{let r=db[+s.value-1];note.replaceChildren();for(let v of [r[1],'短期目標　'+r[3],'手立て　'+r[4]]){let p=document.createElement('p');p.textContent=v;note.append(p)}};
+ note.className='notes';box.append(s,note);s.onchange()
+}
+function plan(ids,grade){
+ if(ids.length!==2||!pairOK(...ids))throw Error('異なる主訴が二つ必要です。');
+ const band=grade<=2?0:grade<=4?1:grade<=6?2:3;
+ const scenes=ids.map(i=>{
+ if(i===20)return ['遊びの役割を選ぶ際に、','共同制作の役割を決める際に、','係の仕事を分担する際に、','行事の担当を決める際に、'][band];
+ if([0,2,6,7,8,10,11,23,27].includes(i))return ['ペアでのやり取りで、','少人数での話合いで、','班での意見交換で、','班での協議で、'][band];
+ if([1,12,14,15,19,22,24,25,26].includes(i))return ['絵や短い文を使うペア学習で、','少人数で取り組む課題で、','班での調べ学習で、','資料を使った班別学習で、'][band];
+ return ['ペアでの遊びや共同作業で、','少人数での共同制作で、','係活動を想定し、','行事の準備を想定し、'][band]
+ });
+ const ps=ids.map(i=>profiles[i]);
+ return [ps.map(p=>p[4]),ps.map(p=>p[5]),ps.map((p,n)=>(n===1&&scenes[1]===scenes[0]?'':scenes[n])+p[6]),ps.map(p=>p[7]+'、'+p[8])].flat();
+}
+function make(init=false){
+ const error=!val('grade')?'学年を選択してください。':!val('state')?'障害の状態を入力するか、「実態の文例」を選んでください。':!pairOK(...selected)?'主訴に合わせて、育てる力が異なるテーマを二つ選んでください。':'';
+ if(error){$('notice').textContent=error;$('notice').hidden=false;return}
+ const keep=outs.filter(id=>editedFields.has(id)&&built[+id.at(-1)]===selected[+id.at(-1)]&&isStale()&&val(id));
+ if(!init&&editedFields.size>keep.length&&!confirm('変更するテーマの編集内容を新しい提案で置き換えますか？'))return;
+ const output=plan(selected,+val('grade'));
+ outs.forEach((k,i)=>{if(!keep.includes(k)){$(k).value=output[i];editedFields.delete(k)}});
+ built=selected.slice();snapshot=sig();edited=editedFields.size>0;
+ if(!init){
+ untouchedSample=false;modified=true;if(example){$('mode').textContent='編集中';$('help').textContent='記入例を変更した場合は、学年・障害種もご確認ください。';example=false;}
+ say(keep.length?'変更していないテーマの手直しを残しました。':'二つの目標と各目標に対応する指導案を作成しました。');
+ }
+ refresh();resize();if(!init&&innerWidth<=760)$('document').scrollIntoView({behavior:'smooth'});
+}
+function reset(sample,first=false){
+ clearTimeout(timer);$('toast').textContent='';
+ if(!first&&modified&&!confirm('入力中の内容を消去して'+(sample?'記入例を開きますか？':'新しく作成しますか？')))return;
+ all('main input,main textarea,main select').forEach(e=>e.value='');
+ $('extra').open=false;$('refs').open=false;modified=edited=false;editedFields.clear();snapshot='';selected=blank();built=blank();example=sample;untouchedSample=sample;
+ $('mode').textContent='記入例';$('mode').hidden=!sample;$('sample').hidden=sample;$('help').textContent=sample?'自己理解と社会性を組み合わせた架空の例です。実際の入力は「新規作成」から。':'実態をもとに、育てる力が異なる二つのテーマを選んでください。';
+ if(sample){$('grade').value='4';$('kind').selectedIndex=1;selected=[20,0];$('state').value=selected.map(i=>profiles[i][3]).join('\n');make(true)}
+ reference();refresh();resize();if(!first)window.scrollTo(0,0);
+}
+$('new').onclick=()=>reset(false);$('sample').onclick=()=>reset(true);$('make').onclick=()=>make();
+for(const id of ['grade','state','kind','custom',...extra])$(id).addEventListener('input',()=>{
+ if(id==='state'&&untouchedSample){untouchedSample=false;selected=blank();reference()}
+ modified=true;refresh()});
+for(const id of outs)$(id).oninput=()=>{editedFields.add(id);edited=modified=true;refresh();resize()};
+function showPicker(type,slot){
+ mode=type;pending=mode==='examples'?blank():selected.slice();active=slot??(pending[0]==null?0:1);
+ $('query').value='';$('ctitle').textContent=mode==='examples'?'主訴を二つ選んで実態文を作る':'二つの指導テーマを選ぶ';
+ $('guide').textContent=mode==='examples'?'実際に見られた様子に近い文例を二つ選び、反映後に児童・生徒に合わせて書き換えてください。':'同じ領域や練習内容が重なる候補は薄く表示します。選択欄を押すと変更する主訴を切り替えられます。';
+ $('apply').textContent=mode==='examples'?'文例とテーマを反映':'選択を反映';renderChoices();$('chooser').showModal();$('chooser').scrollTop=0;$('query').focus();
+}
+function renderChoices(){
+ const q=norm(val('query')),list=$('options'),other=pending[1-active];list.replaceChildren();
+ for(const n of [0,1]){
+ const i=pending[n],b=$('target'+n);b.setAttribute('aria-pressed',n===active);b.textContent=(n?'② ':'① ')+(i==null?'未選択':title(i));
+ b.onclick=()=>{active=n;$('query').value='';renderChoices()}
+ }
+ const matches=rank();
+ const rows=profiles.map((p,i)=>({p,i,reason:reasons(i,other),match:matches.includes(i)}));
+ rows.sort((a,b)=>Boolean(a.reason)-Boolean(b.reason)||b.match-a.match||matches.indexOf(a.i)-matches.indexOf(b.i));
+ for(const {p,i,reason} of rows){
+ const refs=p[1].split(',').map(n=>db[n-1].slice(1,3).join('')).join('');
+ if(q&&!norm(domains[i]+p.slice(0,5).join('')+refs).includes(q))continue;
+ const b=document.createElement('button');b.className='pick';b.setAttribute('aria-pressed',pending[active]===i);b.disabled=!!reason;
+ b.innerHTML='<span class="tag">'+domains[i]+'</span>';b.append((pending[active]===i?'✓　':'')+p[0]);
+ let small=document.createElement('small');small.textContent=reason?reason+'（主訴'+(2-active)+'と重複）':p[mode==='examples'?3:4];b.append(small);
+ b.onclick=()=>{pending[active]=i;if(other==null){active=1-active;$('query').value=''}renderChoices();$('chooser').scrollTop=0;$('target'+active).focus({preventScroll:true})};b.dataset.id=i;list.append(b)
+ }
+ if(!list.childElementCount)list.textContent='該当なし。別の語句でお試しください。';
+ $('picked').textContent=pairOK(...pending)?'異なる二つのテーマを選択済み':'主訴'+(active+1)+'を選択中（'+used(pending).length+' / 2）';
+ $('apply').disabled=!pairOK(...pending);
+}
+$('slot0').onclick=()=>showPicker('browse',0);$('slot1').onclick=()=>showPicker('browse',1);
+$('browse').onclick=()=>showPicker('browse');$('examples').onclick=()=>showPicker('examples');$('query').oninput=renderChoices;
+$('apply').onclick=()=>{
+ if(!pairOK(...pending))return;
+ if(mode==='examples'){
+ if(val('state')&&!confirm('入力済みの「障害の状態」とテーマを選んだ二つの文例に置き換えますか？'))return;
+ $('state').value=pending.map(i=>profiles[i][3]).join('\n')}
+ $('chooser').close();choose(pending.slice());
+};
+function numbered(k){return '（１）'+val(k+0)+'\n（２）'+val(k+1)}
+function blockReason(){
+ if(!snapshot||!pairOK(...built))return '二つのテーマを選び、下書きを作成してください。';
+ if(isStale())return '入力が変わりました。下書きを更新してください。';
+ return goalError()
+}
+
+function date(id){if(!val(id))return '';const [y,m,d]=val(id).split('-').map(Number);return (y>=2020?'令和'+(y-2018):y)+'年'+m+'月'+d+'日'}
+function disability(){return $('customLabel').hidden?val('kind'):val('custom')}
+function parts(){
+ let grade=+val('grade'),t=id=>val(id)||'　　';
+ return [['児童・生徒の学年・氏名',(grade?(grade>6?'中学校　第'+(grade-6):'小学校　第'+grade):'第　')+'学年　　　氏名　'+val('name')],
+ ['特別支援教室の対象となる主な障害種',disability()],['障害の状態',val('state')],['指導目標',numbered('goal')],['指導の基本方針','個別指導\n'+numbered('one')+'\n小集団指導\n'+numbered('group')],['主な指導内容',numbered('activities')],['指導時数','週 '+t('hours')+' 時間（週 '+t('times')+' 回）　年間 '+t('total')+' 時間'],['指導期間',(date('from')||'　　　')+' から '+(date('until')||'　　　')+' まで']]
+}
+function render(){
+ let sheet=$('paper');sheet.replaceChildren();
+ function line(tag,words,cls='',par=sheet){let e=document.createElement(tag);e.textContent=words;e.className=cls;par.append(e);return e}
+ if(val('no'))line('div',val('no'),'right');
+ line('div',date('issued')||'　　　年　　月　　日','right');
+ line('div',val('to')||'　　　　　教育委員会　殿');
+ line('div','学校名　'+(val('school')||'　　　　　　')+'\n校長氏名　'+(val('principal')||'　　　　　　'),'right');
+ line('h2',(val('year')||'　　　年度')+'　児童・生徒の教育課程について（届）');
+ line('div','　このことについて、学校教育法施行規則第１４０条の規定に基づき、特別支援教室による指導の教育課程を下記のとおりお届けいたします。');line('div','記','center');
+ parts().forEach(([h,a],i)=>{let s=line('section','');line('h3',(i+1)+'　'+h,'',s);line('p',a||'　','',s)});
+ $('view').replaceChildren(...Array.from(sheet.children,c=>c.cloneNode(true)));
+ let msgs=['提出先の指定様式と記入内容をご確認ください。'];
+ if(example)msgs.unshift('記入例を表示中です。');
+ if(blockReason())msgs.unshift(blockReason());
+ if(!disability()||['grade','state',...outs,...extra].some(id=>!val(id)))msgs.push('未記入の欄は空欄で出力します。');
+ if(invalid())msgs.unshift('時数または期間を修正してください。');
+ $('print').disabled=invalid()||!!blockReason();$('warnings').textContent=msgs.join(' ');
+}
+function invalid(){return ['hours','times','total','from','until','issued'].some(id=>!$(id).validity.valid)||!!(val('from')&&val('until')&&val('from')>val('until'))}
+function validate(full){
+ if(full&&invalid()){$('extra').open=true;say('時数を0以上にし、開始日と終了日の順序を確認してください。');$('extra').scrollIntoView();return false}
+ if(blockReason()){say(blockReason());return false}return true
+}
+$('preview').onclick=()=>{render();$('check').showModal();$('check').scrollTop=0};
+$('print').onclick=()=>{if(validate(true)){$('check').close();render();window.print()}};
+window.addEventListener('beforeprint',()=>{render();if(blockReason())$('paper').textContent=blockReason()});
+async function copy(s){
+ if(!s)return say('コピーする内容がありません。');
+ try{await navigator.clipboard.writeText(s);say('コピーしました。')}catch{$('clip').value=s;$('manual').showModal();$('clip').select()}
+}
+$('copyplan').onclick=()=>{if(validate(false)&&outs.some(id=>val(id)))copy(parts().slice(3,6).map(([h,v],i)=>(i+4)+'　'+h+'\n'+v).join('\n\n'));};
+$('copy').onclick=()=>{if(validate(true)){render();copy(Array.from($('paper').children,e=>e.tagName==='SECTION'?Array.from(e.children,a=>a.textContent).join('\n'):e.textContent).join('\n'))}};
+all('[data-copy]').forEach(b=>b.onclick=()=>{if(validate(false))copy(numbered(b.dataset.copy))});
+window.addEventListener('beforeunload',e=>{if(modified){e.preventDefault();e.returnValue=true}});
+// Use the existing parent history entry when embedded in the menu.
+document.querySelector('.nav-home').addEventListener('click',e=>{
+ if(window.parent!==window && window.frameElement?.parentElement?.id==='curriculum-tool'){
+   e.preventDefault();
+   window.parent.location.hash='menu';
+ }
+});
+reset(true,true);
+</script></body></html>
